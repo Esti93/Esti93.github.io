@@ -147,7 +147,8 @@ h1 em, h2 em { color: var(--board); }
   transform: rotate(4deg);
 }
 #work { margin-block: clamp(32px, 5vw, 72px); scroll-margin-top: calc(var(--nav-height) + 10px); }
-.stack article { margin-bottom: 40px; top: calc(var(--nav-height) + 10px + var(--n)*30px); }
+.stack { --tab-step: 2rem; }
+.stack article { margin-bottom: 40px; top: calc(var(--nav-height) + 10px + (var(--n) + 1) * var(--tab-step)); }
 #contact {
   width: 100%; margin: 0; border: 0;
   padding: clamp(36px, 5vw, 72px) max(6%, calc((100% - 1080px)/2));
@@ -252,7 +253,7 @@ header nav { gap: clamp(24px,4vw,72px); }
 .lining .polaroid { width:min(60%,22svh); }
 .lining:before { left:44%; }
 
-.stack .tab { background: #ffcfb9; border-color: #d9ac97; color: var(--ink); }
+.stack .tab, .spread-folder .back > .folder-label { background: #ffcfb9; border-color: #d9ac97; color: var(--ink); }
 
 /* Reserve a separate row above and below the turning cover, including
    clearance for its perspective projection and the pointer response. */
@@ -302,7 +303,6 @@ button.outside[inert] { pointer-events: none; }
 .lining .polaroid { max-height:none; padding-bottom:6%; z-index:1; }
 
 .stack article { background: #faf8ff; border-color: #ccc6ed; color: var(--ink); }
-.stack .tab { background: var(--binding); border-color: var(--binding); }
 #work .label, #work .action { color: var(--board); }
 #contact { background: var(--board); color: #fff6e7; }
 #contact em, #contact a:hover { color: inherit; }
@@ -668,5 +668,4 @@ header .signature { width: 42px; height: auto; }
 .spread-folder .back:before { content: none; }
 .spread-folder .back > .folder-label {
   left: 5%; bottom: calc(100% - 1px); white-space: nowrap;
-  background: #ffcfb9; border-color: #d9ac97; color: var(--ink);
 }
