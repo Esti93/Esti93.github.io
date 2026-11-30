@@ -554,7 +554,7 @@ header .signature { width: 42px; height: auto; }
   stroke: #625f71; stroke-width: 2.9; transform: rotate(4deg);
   filter: drop-shadow(1px 0 0 white) drop-shadow(1px 2px 1px #25203955);
 }
-.spread-folder .back .polaroid { padding-left: 15px; }
+
 @media (min-width:661px) {
   .opening.spread-folder .collage { height: calc(max(var(--folder-height),330px) + 168px); }
   .opening.spread-folder .collage .badge:nth-last-child(n) {
@@ -610,8 +610,8 @@ header .signature { width: 42px; height: auto; }
 }
 .spread-folder .lining .bio > * { margin-block: 0; }
 .opening.spread-folder .collage .badge:nth-last-child(n) {
-  left: calc(var(--tool-x) + (var(--rail) - var(--tool-x)) * var(--spread,0));
-  top: calc(var(--tool-y) + (var(--row) - var(--tool-y)) * var(--spread,0));
+  left: calc(var(--rail) + (50% - var(--rail)) * var(--gather,.38) * (1 - var(--spread,0)));
+  top: var(--row);
 }
 .spread-folder .badge:nth-last-child(odd) { --rail: 94%; }
 .spread-folder .badge:nth-last-child(even) { --rail: 6%; }
@@ -634,4 +634,39 @@ header .signature { width: 42px; height: auto; }
 @media(max-width:660px) {
   .spread-folder .badge:nth-last-child(3) { --rail: 4%; }
   .spread-folder .badge:nth-last-child(4) { --rail: 96%; }
+}
+
+.folder-cue span { display: inline-block; }
+@media (prefers-reduced-motion:no-preference) {
+  .folder-cue span { animation: descend 1.5s ease-in-out infinite; }
+}
+@media (max-width:660px) {
+  .opening.spread-folder .collage { --gather: .12; padding-block: 34px; }
+  .opening.spread-folder .folder {
+    width: min(74vw,360px); height: auto; min-height: 0;
+    transform: rotate(var(--tilt)); perspective-origin: center bottom;
+  }
+  .opening.spread-folder .back {
+    position: relative; display: flex; flex-direction: column; align-items: center;
+    gap: 14px; padding: 10px 6% 32px;
+  }
+  .opening.spread-folder .back .polaroid {
+    position: relative; inset: auto; width: min(64%,154px); flex: none;
+    padding: 6px 6px 14px;
+  }
+  .opening.spread-folder .back .bio {
+    position: relative; width: 100%; padding: 16px; transform: none;
+    gap: 12px; background: #fffbef; pointer-events: auto;
+  }
+  .opening.spread-folder .back .bio > * { margin: 0; }
+  .opening.spread-folder .back:after { height: 22px; }
+  .opening.spread-folder .cover { transform-origin: center bottom; transform: rotateX(var(--turn)); }
+  .opening.spread-folder .lining { transform: rotateX(180deg); }
+  .opening.spread-folder .folder > .portfolio-tab { z-index: 1; }
+}
+
+.spread-folder .back:before { content: none; }
+.spread-folder .back > .folder-label {
+  left: 5%; bottom: calc(100% - 1px); white-space: nowrap;
+  background: #ffcfb9; border-color: #d9ac97; color: var(--ink);
 }

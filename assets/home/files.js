@@ -9,6 +9,15 @@ let queued = false;
 const cue = scene.querySelector('.folder-cue');
 let mobileOpen = false;
 
+// On phones the same biography and photograph share the stationary board.
+if (scene.classList.contains('spread-folder')) {
+  const back = scene.querySelector('.back');
+  const lining = scene.querySelector('.lining');
+  const placeBiography = () => (narrow.matches ? back : lining).append(bio);
+  placeBiography();
+  narrow.addEventListener('change', placeBiography);
+}
+
 function openFolder() {
   if (narrow.matches && !scene.classList.contains('spread-folder')) {
     mobileOpen = true;
