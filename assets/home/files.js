@@ -10,7 +10,7 @@ const cue = scene.querySelector('.folder-cue');
 let mobileOpen = false;
 
 function openFolder() {
-  if (narrow.matches) {
+  if (narrow.matches && !scene.classList.contains('spread-folder')) {
     mobileOpen = true;
     renderFolder();
     return;
@@ -23,12 +23,13 @@ cue.addEventListener('click', openFolder);
 
 function renderFolder(renderFromScroll = false) {
   queued = false;
-  if (narrow.matches) {
+  if (narrow.matches && !scene.classList.contains('spread-folder')) {
     document.documentElement.classList.remove('animated');
     const depth = -scene.getBoundingClientRect().top;
     if (depth > 85 || motionPreference.matches) mobileOpen = true;
     if (window.scrollY === 0 && !motionPreference.matches && renderFromScroll) mobileOpen = false;
     scene.classList.toggle('file-unfolded', mobileOpen);
+    scene.style.setProperty('--spread', mobileOpen ? 1 : 0);
     coverButton.inert = mobileOpen;
     cue.hidden = mobileOpen;
     bio.inert = !mobileOpen;
@@ -40,9 +41,9 @@ function renderFolder(renderFromScroll = false) {
   const distance = scene.offsetHeight * openingFraction;
   const progress = animate ? Math.min(1, Math.max(0, -scene.getBoundingClientRect().top / distance)) : 1;
   const eased = progress * progress * (3 - 2 * progress);
-  const travel = narrow.matches ? 30 : 50;
+
   scene.style.setProperty('--turn', -180 * eased + 'deg');
-  scene.style.setProperty('--offset', -50 + travel * eased + '%');
+  scene.style.setProperty('--offset', (-50 + 50 * eased) + '%');
   scene.style.setProperty('--tilt', -6 * (1 - eased) + 'deg');
   scene.style.setProperty('--spread', eased);
   scene.style.setProperty('--cue-opacity', 1 - progress);
@@ -61,3 +62,23 @@ addEventListener('scroll', queueFolder, { passive: true });
 addEventListener('resize', queueFolder);
 motionPreference.addEventListener('change', queueFolder);
 renderFolder();
+
+// Use the visible ink edges rather than the side bearings of the first and last letters.
+async function alignCoverName() {
+  const name = scene.querySelector('.cover-name');
+  if (!name) return;
+  const lettering = name.querySelector('text');
+  const font = '550 60px PortfolioRubik';
+  await document.fonts.load(font, lettering.textContent);
+  const context = document.createElement('canvas').getContext('2d');
+  context.font = font;
+  context.letterSpacing = getComputedStyle(lettering).letterSpacing;
+  const ink = context.measureText(lettering.textContent);
+  const top = lettering.y.baseVal[0].value - ink.actualBoundingBoxAscent;
+  name.setAttribute('viewBox', [
+    -ink.actualBoundingBoxLeft, top,
+    ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight,
+    ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent
+  ].join(' '));
+}
+alignCoverName();
