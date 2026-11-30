@@ -570,7 +570,7 @@ header .signature { width: 42px; height: auto; }
 
 /* A raised steel loop straddles the board edge and the print. */
 .spread-folder .back .paperclip {
-  position: absolute; top: -13px; left: 7%; width: clamp(17px,2vw,25px);
+  position: absolute; top: -27px; left: auto; right: 7%; width: clamp(17px,2vw,25px);
   height: clamp(65px,9vh,93px); border: 3px solid #615e69;
   border-radius: 8px 9px 13px 13px; transform: rotate(1deg);
   box-shadow: inset 1px 0 1px #fff, inset -1px 0 1px #373440,
@@ -668,4 +668,29 @@ header .signature { width: 42px; height: auto; }
 .spread-folder .back:before { content: none; }
 .spread-folder .back > .folder-label {
   left: 5%; bottom: calc(100% - 1px); white-space: nowrap;
+}
+
+/* A shallow front edge exposes the filed paper above the closed cover. */
+.spread-folder .cover { top: 9px; }
+.spread-folder .lining:after, .spread-folder .back:after {
+  height: 16%;
+  clip-path: polygon(0 0, 89% 65%, 100% 65%, 100% 100%, 0 100%);
+}
+@media (min-width:661px) {
+  .spread-folder .back .polaroid { left: 22%; width: 63%; }
+}
+@media (max-width:660px) {
+  .opening.spread-folder .back .bio {
+    background: transparent; border: 0; box-shadow: none;
+  }
+  .opening.spread-folder .back:after { height: 31px; }
+  /* Reserve the moving board's projected height below the bottom hinge.
+     Keeping this outside the collage keeps the icon positions stable. */
+  .opening.spread-folder .collage {
+    margin-bottom: calc(var(--board-height, 420px) * var(--spread, 1));
+  }
+  .opening.spread-folder .hero { justify-content: flex-start; }
+  .animated .opening.spread-folder {
+    min-height: calc(100svh + var(--board-height, 420px) + 140px);
+  }
 }

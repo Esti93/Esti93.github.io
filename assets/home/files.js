@@ -12,6 +12,11 @@ let mobileOpen = false;
 // On phones the same biography and photograph share the stationary board.
 if (scene.classList.contains('spread-folder')) {
   const back = scene.querySelector('.back');
+  const boardSize = new ResizeObserver(([entry]) => {
+    const height = entry.borderBoxSize?.[0]?.blockSize ?? back.offsetHeight;
+    scene.style.setProperty('--board-height', height + 'px');
+  });
+  boardSize.observe(back);
   const lining = scene.querySelector('.lining');
   const placeBiography = () => (narrow.matches ? back : lining).append(bio);
   placeBiography();
