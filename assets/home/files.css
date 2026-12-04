@@ -597,7 +597,7 @@ header .signature { width: 42px; height: auto; }
     min-height: max(460px,110vw);
   }
   .opening.spread-folder .collage .badge:nth-last-child(n) {
-    width: clamp(29.624px,7.728vw,43.792px); height: auto; animation-name: none;
+    width: clamp(34.068px,8.8872vw,50.361px); height: auto; animation-name: none;
     transform: translate(-50%,-50%);
   }
   .spread-folder .badge:nth-last-child(odd) { --rail: 96%; }
@@ -732,7 +732,7 @@ header .signature { width: 42px; height: auto; }
   }
   .opening.spread-folder .back .bio p { font-size: 16px; line-height: 1.45; }
   .opening.spread-folder .back .bio h2 span { white-space: nowrap; }
-  .opening.spread-folder .back:after { height: 18px; }
+  .opening.spread-folder .back:after { height: 32px; }
   .opening.spread-folder .cover {
     inset: 0;
     z-index: var(--cover-layer, 2);
@@ -752,7 +752,7 @@ header .signature { width: 42px; height: auto; }
     }
   }
   .opening.spread-folder .headline,
-  .opening.spread-folder .collage { translate: 0 -10px; }
+  .opening.spread-folder .collage { translate: 0 10px; }
   .opening.spread-folder .folder-cue { height: 30px; }
   .opening.spread-folder .folder-cue span {
     position: fixed;
@@ -774,7 +774,7 @@ header .signature { width: 42px; height: auto; }
   .animated .opening.spread-folder::after {
     content: "";
     display: block;
-    height: var(--fold-travel);
+    height: calc(var(--fold-travel) / 2);
   }
   .animated .opening.spread-folder .folder-cue[hidden] {
     display: block;
@@ -785,9 +785,14 @@ header .signature { width: 42px; height: auto; }
     top: var(--nav-height);
     min-height: 0;
   }
-  .opening.spread-folder + #work { margin-block-start: 20px; }
-  #work > h2 { position: relative; top: -15px; }
+  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 45px); }
+  #work > h2 { margin-block: 0; }
+  #work .stack { padding-top: var(--files-gap, 40px); }
   .opening.spread-folder .cover-identity { display: inline-grid; }
   .opening.spread-folder .cover-identity .role { max-width: none; }
+
+  .bio-closing { display: block; }
+  .opening.spread-folder .collage .badge:nth-last-child(4n+1) { margin-left: -4px; }
+  .opening.spread-folder .collage .badge:nth-last-child(4n+2) { margin-left: 4px; }
 
 }

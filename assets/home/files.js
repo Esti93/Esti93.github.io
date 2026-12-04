@@ -103,3 +103,32 @@ async function alignCoverName() {
   ].join(' '));
 }
 alignCoverName();
+
+// Align the painted title with the folder edge and the first file tab on phones.
+function alignMobileWork() {
+  if (!narrow.matches) return;
+  const work = document.querySelector('#work');
+  const title = work.querySelector('h2');
+  const tab = work.querySelector('.stack article .tab');
+  const marker = document.createElement('span');
+  marker.style.display = 'inline-block';
+  title.append(marker);
+  const baseline = marker.getBoundingClientRect().bottom;
+  marker.remove();
+  const canvas = document.createElement('canvas').getContext('2d');
+  const metrics = [title.firstChild, title.querySelector('em')].map(node => {
+    const style = getComputedStyle(node.nodeType === 3 ? title : node);
+    canvas.font = [style.fontStyle, style.fontWeight, style.fontSize, style.fontFamily].join(' ');
+    return canvas.measureText(node.textContent);
+  });
+  const bounds = title.getBoundingClientRect();
+  const inkTop = baseline - Math.max(...metrics.map(m => m.actualBoundingBoxAscent));
+  const inkBottom = baseline + Math.max(...metrics.map(m => m.actualBoundingBoxDescent));
+  const belowFolder = scene.querySelector('.hero').getBoundingClientRect().bottom
+    - scene.querySelector('.back').getBoundingClientRect().bottom;
+  work.style.setProperty('--work-gap', (45 - belowFolder - (inkTop - bounds.top)) + 'px');
+  const border = parseFloat(getComputedStyle(tab.parentElement).borderTopWidth);
+  work.style.setProperty('--files-gap', (16 + tab.offsetHeight - border - (bounds.bottom - inkBottom)) + 'px');
+}
+document.fonts.ready.then(alignMobileWork);
+addEventListener('resize', alignMobileWork);
