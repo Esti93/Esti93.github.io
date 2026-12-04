@@ -4,6 +4,8 @@ const narrow = matchMedia('(max-width: 660px)');
 const shortScreen = matchMedia('(max-height: 600px)');
 const coverButton = scene.querySelector('.outside');
 const openingFraction = 0.45;
+const foldTravel = 260;
+scene.style.setProperty('--fold-travel', foldTravel + 'px');
 let queued = false;
 
 const cue = scene.querySelector('.folder-cue');
@@ -12,15 +14,16 @@ let mobileOpen = false;
 // On phones the same biography and photograph share the stationary board.
 if (scene.classList.contains('spread-folder')) {
   const back = scene.querySelector('.back');
-  const boardSize = new ResizeObserver(([entry]) => {
-    const height = entry.borderBoxSize?.[0]?.blockSize ?? back.offsetHeight;
-    scene.style.setProperty('--board-height', height + 'px');
-  });
-  boardSize.observe(back);
   const lining = scene.querySelector('.lining');
   const placeBiography = () => (narrow.matches ? back : lining).append(bio);
   placeBiography();
   narrow.addEventListener('change', placeBiography);
+}
+
+function openingDistance() {
+  return narrow.matches && scene.classList.contains('spread-folder')
+    ? foldTravel
+    : scene.offsetHeight * openingFraction;
 }
 
 function openFolder() {
@@ -30,10 +33,10 @@ function openFolder() {
     return;
   }
   const sceneTop = window.scrollY + scene.getBoundingClientRect().top;
-  window.scrollTo({ top: Math.ceil(sceneTop + scene.offsetHeight * openingFraction), behavior: 'smooth' });
+  window.scrollTo({ top: Math.ceil((narrow.matches ? 0 : sceneTop) + openingDistance()), behavior: motionPreference.matches ? 'instant' : 'smooth' });
 }
 coverButton.addEventListener('click', openFolder);
-cue.addEventListener('click', openFolder);
+
 
 function renderFolder(renderFromScroll = false) {
   queued = false;
@@ -50,13 +53,17 @@ function renderFolder(renderFromScroll = false) {
     return;
   }
   scene.classList.remove('file-unfolded');
-  const animate = !motionPreference.matches && !shortScreen.matches;
+  const phoneFold = narrow.matches && scene.classList.contains('spread-folder');
+  const animate = !motionPreference.matches && (phoneFold || !shortScreen.matches);
   document.documentElement.classList.toggle('animated', animate);
-  const distance = scene.offsetHeight * openingFraction;
-  const progress = animate ? Math.min(1, Math.max(0, -scene.getBoundingClientRect().top / distance)) : 1;
+  const distance = openingDistance();
+  const depth = narrow.matches ? window.scrollY : -scene.getBoundingClientRect().top;
+  let progress = animate ? Math.min(1, Math.max(0, depth / distance)) : 1;
+  if (phoneFold && !animate) progress = depth > 24 ? 1 : 0;
   const eased = progress * progress * (3 - 2 * progress);
 
-  scene.style.setProperty('--turn', -180 * eased + 'deg');
+  scene.style.setProperty('--turn', (phoneFold ? -360 : -180) * eased + 'deg');
+  scene.style.setProperty('--cover-layer', eased > 0.5 ? 0 : 2);
   scene.style.setProperty('--offset', (-50 + 50 * eased) + '%');
   scene.style.setProperty('--tilt', -6 * (1 - eased) + 'deg');
   scene.style.setProperty('--spread', eased);

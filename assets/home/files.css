@@ -344,7 +344,7 @@ button.outside[inert] { pointer-events: none; }
 #contact address { margin: 0; flex-wrap: wrap; }
 #contact { display: grid; gap: 24px; }
 .folder-cue {
-  border: 0; background: transparent; color: var(--board); cursor: pointer;
+  border: 0; background: transparent; color: var(--board); pointer-events: none;
   font: 28px/1 PortfolioRubik, sans-serif; width: 44px; height: 44px;
 }
 .folder-cue:focus-visible { outline: 2px solid currentColor; }
@@ -684,13 +684,86 @@ header .signature { width: 42px; height: auto; }
     background: transparent; border: 0; box-shadow: none;
   }
   .opening.spread-folder .back:after { height: 31px; }
-  /* Reserve the moving board's projected height below the bottom hinge.
-     Keeping this outside the collage keeps the icon positions stable. */
   .opening.spread-folder .collage {
-    margin-bottom: calc(var(--board-height, 420px) * var(--spread, 1));
+    margin: 0 auto;
+    padding-block: 52px 8px;
   }
-  .opening.spread-folder .hero { justify-content: flex-start; }
-  .animated .opening.spread-folder {
-    min-height: calc(100svh + var(--board-height, 420px) + 140px);
+  .opening.spread-folder .hero {
+    position: relative;
+    top: auto;
+    min-height: 0;
+    padding-block: 30px 4px;
+  }
+  .opening.spread-folder {
+    height: auto;
+    min-height: 0;
+  }
+  .opening.spread-folder .folder {
+    width: min(80vw, 378px);
+    transform: none;
+    perspective: 1100px;
+    perspective-origin: center;
+  }
+  .opening.spread-folder .back {
+    --portrait-width: clamp(92px, 29vw, 132px);
+    min-height: min(80vw, 378px);
+    padding: 10px 8% 26px;
+    justify-content: flex-start;
+    z-index: 1;
+  }
+  .opening.spread-folder .back .polaroid {
+    position: absolute;
+    inset: 10px 8% auto auto;
+    width: var(--portrait-width);
+  }
+  .opening.spread-folder .back .paperclip {
+    top: -22px;
+    height: 58px;
+    right: 8%;
+  }
+  .opening.spread-folder .back .bio { padding: 0; gap: 12px; }
+  .opening.spread-folder .back .bio h2 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(var(--portrait-width) + 8px);
+    max-width: calc(100% - var(--portrait-width) - 10px);
+    text-align: left;
+  }
+  .opening.spread-folder .back .bio h2 span { white-space: nowrap; }
+  .opening.spread-folder .back:after { height: 18px; }
+  .opening.spread-folder .cover {
+    inset: 0;
+    z-index: var(--cover-layer, 2);
+    transform-origin: left center;
+    transform: rotateY(var(--turn, 0deg));
+    transition: none;
+  }
+  .opening.spread-folder .cover .lining { transform: rotateY(180deg); }
+  .opening.spread-folder .collage .badge:nth-last-child(n) {
+    left: clamp(24px, calc(var(--rail) + (50% - var(--rail)) * var(--gather) * (1 - var(--spread))), calc(100% - 24px));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .opening.spread-folder .collage .badge:nth-last-child(n) { animation-name: phone-float; }
+    @keyframes phone-float {
+      0%, 100% { translate: 0 -2px; rotate: -1deg; }
+      50% { translate: calc(var(--dx) * .25) 3px; rotate: 1deg; }
+    }
+  }
+  .opening.spread-folder .folder-cue { height: 30px; }
+  .opening.spread-folder { overflow-x: clip; }
+  .animated .opening.spread-folder::after {
+    content: "";
+    display: block;
+    height: var(--fold-travel);
+  }
+  .animated .opening.spread-folder .folder-cue[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+  .animated .opening.spread-folder .hero {
+    position: sticky;
+    top: var(--nav-height);
+    min-height: calc(100svh - var(--nav-height));
   }
 }
