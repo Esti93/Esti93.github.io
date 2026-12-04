@@ -597,7 +597,7 @@ header .signature { width: 42px; height: auto; }
     min-height: max(460px,110vw);
   }
   .opening.spread-folder .collage .badge:nth-last-child(n) {
-    width: clamp(23px,6vw,34px); height: auto; animation-name: none;
+    width: clamp(29.624px,7.728vw,43.792px); height: auto; animation-name: none;
     transform: translate(-50%,-50%);
   }
   .spread-folder .badge:nth-last-child(odd) { --rail: 96%; }
@@ -699,14 +699,14 @@ header .signature { width: 42px; height: auto; }
     min-height: 0;
   }
   .opening.spread-folder .folder {
-    width: min(80vw, 378px);
+    width: min(74vw, 354px);
     transform: none;
     perspective: 1100px;
     perspective-origin: center;
   }
   .opening.spread-folder .back {
     --portrait-width: clamp(92px, 29vw, 132px);
-    min-height: calc(min(80vw, 378px) + 16px);
+    min-height: calc(min(80vw, 378px) + 40px);
     padding: 10px 8% 42px;
     justify-content: flex-start;
     z-index: 1;
@@ -742,13 +742,13 @@ header .signature { width: 42px; height: auto; }
   }
   .opening.spread-folder .cover .lining { transform: rotateY(180deg); }
   .opening.spread-folder .collage .badge:nth-last-child(n) {
-    left: clamp(24px, calc(var(--rail) + (50% - var(--rail)) * var(--gather) * (1 - var(--spread))), calc(100% - 24px));
+    left: clamp(30px, calc(var(--rail) + (50% - var(--rail)) * var(--gather) * (1 - var(--spread))), calc(100% - 30px));
   }
   @media (prefers-reduced-motion: no-preference) {
-    .opening.spread-folder .collage .badge:nth-last-child(n) { animation-name: phone-float; }
+    .opening.spread-folder .collage .badge:nth-last-child(n) { animation: phone-float calc(var(--tempo) * .6) var(--delay) ease-in-out infinite; }
     @keyframes phone-float {
-      0%, 100% { translate: 0 -2px; rotate: -1deg; }
-      50% { translate: calc(var(--dx) * .25) 3px; rotate: 1deg; }
+      0%, 100% { translate: 0 -7px; rotate: -3deg; }
+      50% { translate: calc(var(--dx) * .45) 7px; rotate: 3deg; }
     }
   }
   .opening.spread-folder .headline,
@@ -768,7 +768,7 @@ header .signature { width: 42px; height: auto; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .opening.spread-folder .folder-cue span { animation: cue-pulse 1.5s ease-in-out infinite alternate; }
-    @keyframes cue-pulse { from { opacity: .45; } to { opacity: 1; } }
+    @keyframes cue-pulse { from { translate: 0 -5px; opacity: .6; } to { translate: 0 6px; opacity: 1; } }
   }
   .opening.spread-folder { overflow-x: clip; }
   .animated .opening.spread-folder::after {
@@ -783,6 +783,11 @@ header .signature { width: 42px; height: auto; }
   .animated .opening.spread-folder .hero {
     position: sticky;
     top: var(--nav-height);
-    min-height: calc(100svh - var(--nav-height));
+    min-height: 0;
   }
+  .opening.spread-folder + #work { margin-block-start: 20px; }
+  #work > h2 { position: relative; top: -15px; }
+  .opening.spread-folder .cover-identity { display: inline-grid; }
+  .opening.spread-folder .cover-identity .role { max-width: none; }
+
 }

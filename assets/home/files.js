@@ -4,7 +4,7 @@ const narrow = matchMedia('(max-width: 660px)');
 const shortScreen = matchMedia('(max-height: 600px)');
 const coverButton = scene.querySelector('.outside');
 const openingFraction = 0.45;
-const foldTravel = 260;
+const foldTravel = 174;
 scene.style.setProperty('--fold-travel', foldTravel + 'px');
 let queued = false;
 
