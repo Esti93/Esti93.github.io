@@ -562,7 +562,7 @@ header .signature { width: 42px; height: auto; }
   }
 }
 @media (max-width:660px) {
-  .spread-folder .headline .identity { font-size: 9px; letter-spacing: .06em; }
+  .spread-folder .headline .identity, .spread-folder .back > .folder-label { font-size: 9px; letter-spacing: .06em; }
   .spread-folder .lining .bio { padding: 12px; }
   .spread-folder .bio p { line-height: 1.4; }
   .opening.spread-folder .collage .badge { z-index: 3; }
@@ -725,11 +725,12 @@ header .signature { width: 42px; height: auto; }
   .opening.spread-folder .back .bio h2 {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-end;
     min-height: calc(var(--portrait-width) + 8px);
     max-width: calc(100% - var(--portrait-width) - 10px);
     text-align: left;
   }
+  .opening.spread-folder .back .bio p { font-size: 16px; line-height: 1.45; }
   .opening.spread-folder .back .bio h2 span { white-space: nowrap; }
   .opening.spread-folder .back:after { height: 18px; }
   .opening.spread-folder .cover {
@@ -750,7 +751,7 @@ header .signature { width: 42px; height: auto; }
       50% { translate: calc(var(--dx) * .25) 3px; rotate: 1deg; }
     }
   }
-  .opening.spread-folder .folder-cue { height: 30px; }
+  .opening.spread-folder .folder-cue { height: 30px; position: relative; top: 8px; }
   .opening.spread-folder { overflow-x: clip; }
   .animated .opening.spread-folder::after {
     content: "";
