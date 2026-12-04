@@ -751,6 +751,8 @@ header .signature { width: 42px; height: auto; }
       50% { translate: calc(var(--dx) * .25) 3px; rotate: 1deg; }
     }
   }
+  .opening.spread-folder .headline,
+  .opening.spread-folder .collage { translate: 0 -10px; }
   .opening.spread-folder .folder-cue { height: 30px; position: relative; top: 8px; }
   .opening.spread-folder { overflow-x: clip; }
   .animated .opening.spread-folder::after {
