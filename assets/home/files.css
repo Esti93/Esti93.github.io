@@ -692,7 +692,7 @@ header .signature { width: 42px; height: auto; }
     position: relative;
     top: auto;
     min-height: 0;
-    padding-block: 30px 4px;
+    padding-block: 36px 4px;
   }
   .opening.spread-folder {
     height: auto;
@@ -706,8 +706,8 @@ header .signature { width: 42px; height: auto; }
   }
   .opening.spread-folder .back {
     --portrait-width: clamp(92px, 29vw, 132px);
-    min-height: min(80vw, 378px);
-    padding: 10px 8% 26px;
+    min-height: calc(min(80vw, 378px) + 6px);
+    padding: 10px 8% 32px;
     justify-content: flex-start;
     z-index: 1;
   }
