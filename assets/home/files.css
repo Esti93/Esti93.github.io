@@ -753,7 +753,23 @@ header .signature { width: 42px; height: auto; }
   }
   .opening.spread-folder .headline,
   .opening.spread-folder .collage { translate: 0 -10px; }
-  .opening.spread-folder .folder-cue { height: 30px; position: relative; top: 8px; }
+  .opening.spread-folder .folder-cue { height: 30px; }
+  .opening.spread-folder .folder-cue span {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    width: 18px;
+    height: 24px;
+    font-size: 0;
+    background: currentColor;
+    clip-path: polygon(44% 0, 56% 0, 56% 80%, 89% 55%, 98% 62%, 50% 100%, 2% 62%, 11% 55%, 44% 80%);
+    animation: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .opening.spread-folder .folder-cue span { animation: cue-pulse 1.5s ease-in-out infinite alternate; }
+    @keyframes cue-pulse { from { opacity: .45; } to { opacity: 1; } }
+  }
   .opening.spread-folder { overflow-x: clip; }
   .animated .opening.spread-folder::after {
     content: "";
