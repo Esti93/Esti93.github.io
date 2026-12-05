@@ -6,15 +6,31 @@
   <meta name="description" content="Designing the Israeli website for Polti, from wireframes to a Hebrew product catalog.">
   <title>Polti Israel | Esti Yamin</title>
   <link rel="stylesheet" href="../../assets/css/portfolio.css?v=b69df01607c6">
+  <style>
+    @font-face { font-family: Rubik; src: url('../../assets/home/fonts/Rubik.ttf'); }
+    .portfolio-nav {
+      position: sticky; top: 0; z-index: 12;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; margin-inline: calc(50% - 50vw); padding-inline: clamp(20px, 6vw, 100px);
+      background: #f8f5f0f5; border-bottom: 1px solid #302c5520;
+      color: #252044; font: 14px/1.4 Rubik, Arial, sans-serif;
+    }
+    .portfolio-nav nav { gap: clamp(24px, 4vw, 72px); }
+    .portfolio-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .portfolio-nav a:hover, .portfolio-nav a:focus-visible { color: #ff754c; }
+    .portfolio-nav a:focus-visible { outline-color: #ad4724; }
+    .portfolio-nav .signature { width: 42px; height: auto; }
+    @media (max-width: 660px) { .portfolio-nav { font-size: 13px; } }
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="mast">
-    <a class="wordmark" href="../../index.html"><span class="mark" aria-hidden="true">✳</span> Esti Yamin</a>
+  <header class="portfolio-nav">
+    <a href="../../index.html#top"><img class="signature" src="../../assets/home/signature.svg" alt="Esti Yamin"></a>
     <nav aria-label="Main navigation">
-      <a href="../../work/index.html">Work</a>
-      <a href="../../about/index.html">About</a>
-      <a href="../../contact/index.html">Contact</a>
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#contact">Contact</a>
+      <a href="https://framerusercontent.com/assets/QD3AEgP1Yv0yyLKAETytZDA0Ng.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
   </header>
   <main id="main">
