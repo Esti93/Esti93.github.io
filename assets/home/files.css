@@ -757,7 +757,7 @@ header .signature { width: 42px; height: auto; }
   .opening.spread-folder .folder-cue span {
     position: fixed;
     left: 50%;
-    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(29px + env(safe-area-inset-bottom, 0px));
     transform: translateX(-50%);
     width: 18px;
     height: 24px;
@@ -785,7 +785,7 @@ header .signature { width: 42px; height: auto; }
     top: var(--nav-height);
     min-height: 0;
   }
-  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 45px); }
+  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 80px); position: relative; top: var(--intro-offset, 0px); }
   #work > h2 { margin-block: 0; }
   #work .stack { padding-top: var(--files-gap, 40px); }
   .opening.spread-folder .cover-identity { display: inline-grid; }

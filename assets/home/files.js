@@ -7,6 +7,7 @@ const openingFraction = 0.45;
 const foldTravel = 174;
 scene.style.setProperty('--fold-travel', foldTravel + 'px');
 let queued = false;
+let introClearance = 0;
 
 const cue = scene.querySelector('.folder-cue');
 let mobileOpen = false;
@@ -68,6 +69,8 @@ function renderFolder(renderFromScroll = false) {
   scene.style.setProperty('--tilt', -6 * (1 - eased) + 'deg');
   scene.style.setProperty('--spread', eased);
   scene.style.setProperty('--cue-opacity', 1 - progress);
+  if (phoneFold) document.querySelector('#work').style.setProperty('--intro-offset',
+    (introClearance * Math.max(0, 1 - 2 * progress)) + 'px');
   cue.hidden = progress >= 0.5;
   coverButton.inert = progress >= 0.5;
   bio.inert = progress < 0.85;
@@ -126,9 +129,15 @@ function alignMobileWork() {
   const inkBottom = baseline + Math.max(...metrics.map(m => m.actualBoundingBoxDescent));
   const belowFolder = scene.querySelector('.hero').getBoundingClientRect().bottom
     - scene.querySelector('.back').getBoundingClientRect().bottom;
-  work.style.setProperty('--work-gap', (45 - belowFolder - (inkTop - bounds.top)) + 'px');
+  work.style.setProperty('--work-gap', (80 - belowFolder - (inkTop - bounds.top)) + 'px');
+  const naturalTop = work.getBoundingClientRect().top + window.scrollY
+    - (parseFloat(getComputedStyle(work).top) || 0);
+  introClearance = Math.max(0, (window.visualViewport?.height || window.innerHeight) - naturalTop + 1);
+  queueFolder();
   const border = parseFloat(getComputedStyle(tab.parentElement).borderTopWidth);
-  work.style.setProperty('--files-gap', (16 + tab.offsetHeight - border - (bounds.bottom - inkBottom)) + 'px');
+  work.style.setProperty('--files-gap', (30 + tab.offsetHeight - border - (bounds.bottom - inkBottom)) + 'px');
 }
 document.fonts.ready.then(alignMobileWork);
 addEventListener('resize', alignMobileWork);
+
+window.visualViewport?.addEventListener('resize', alignMobileWork);
