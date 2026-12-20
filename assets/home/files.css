@@ -562,7 +562,7 @@ header .signature { width: 42px; height: auto; }
   }
 }
 @media (max-width:660px) {
-  .spread-folder .headline .identity, .spread-folder .back > .folder-label { font-size: 9px; letter-spacing: .06em; }
+  .spread-folder .headline .identity { font-size: 9px; letter-spacing: .06em; }
   .spread-folder .lining .bio { padding: 12px; }
   .spread-folder .bio p { line-height: 1.4; }
   .opening.spread-folder .collage .badge { z-index: 3; }
