@@ -753,39 +753,13 @@ header .signature { width: 42px; height: auto; }
   }
   .opening.spread-folder .headline,
   .opening.spread-folder .collage { translate: 0 10px; }
-  .opening.spread-folder .folder-cue { height: 30px; }
-  .opening.spread-folder .folder-cue span {
-    position: fixed;
-    left: 50%;
-    bottom: calc(29px + env(safe-area-inset-bottom, 0px));
-    transform: translateX(-50%);
-    width: 18px;
-    height: 24px;
-    font-size: 0;
-    background: currentColor;
-    clip-path: polygon(44% 0, 56% 0, 56% 80%, 89% 55%, 98% 62%, 50% 100%, 2% 62%, 11% 55%, 44% 80%);
-    animation: none;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .opening.spread-folder .folder-cue span { animation: cue-pulse 1.5s ease-in-out infinite alternate; }
-    @keyframes cue-pulse { from { translate: 0 -5px; opacity: .6; } to { translate: 0 6px; opacity: 1; } }
-  }
+  .opening.spread-folder .folder-cue { display: none; }
   .opening.spread-folder { overflow-x: clip; }
-  .animated .opening.spread-folder::after {
-    content: "";
-    display: block;
-    height: calc(var(--fold-travel) / 2);
+  .animated .opening.spread-folder {
+    padding-bottom: var(--intro-shift, 0px);
   }
-  .animated .opening.spread-folder .folder-cue[hidden] {
-    display: block;
-    visibility: hidden;
-  }
-  .animated .opening.spread-folder .hero {
-    position: sticky;
-    top: var(--nav-height);
-    min-height: 0;
-  }
-  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 80px); position: relative; top: var(--intro-offset, 0px); }
+  .animated .opening.spread-folder .hero { top: var(--intro-shift, 0px); pointer-events: auto; }
+  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 60px); position: relative; }
   #work > h2 { margin-block: 0; }
   #work .stack { padding-top: var(--files-gap, 40px); }
   .opening.spread-folder .cover-identity { display: inline-grid; }

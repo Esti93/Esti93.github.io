@@ -4,10 +4,18 @@ const narrow = matchMedia('(max-width: 660px)');
 const shortScreen = matchMedia('(max-height: 600px)');
 const coverButton = scene.querySelector('.outside');
 const openingFraction = 0.45;
-const foldTravel = 174;
-scene.style.setProperty('--fold-travel', foldTravel + 'px');
+let foldTravel = 0;
+function measureFold() {
+  // Keep travel stable while the mobile address bar collapses.
+  const ruler = document.createElement('div');
+  ruler.style.cssText = 'position:absolute;height:30svh;visibility:hidden';
+  scene.append(ruler);
+  foldTravel = ruler.getBoundingClientRect().height || innerHeight * 0.3;
+  ruler.remove();
+}
+measureFold();
+addEventListener('resize', measureFold);
 let queued = false;
-let introClearance = 0;
 
 const cue = scene.querySelector('.folder-cue');
 let mobileOpen = false;
@@ -69,8 +77,13 @@ function renderFolder(renderFromScroll = false) {
   scene.style.setProperty('--tilt', -6 * (1 - eased) + 'deg');
   scene.style.setProperty('--spread', eased);
   scene.style.setProperty('--cue-opacity', 1 - progress);
-  if (phoneFold) document.querySelector('#work').style.setProperty('--intro-offset',
-    (introClearance * Math.max(0, 1 - 2 * progress)) + 'px');
+  if (phoneFold) {
+    // Hold through the turn, then accelerate to normal scroll over 20svh.
+    const release = distance * 2 / 3;
+    const t = Math.min(1, Math.max(0, (depth - distance) / release));
+    const shift = progress * distance + release * (t - t ** 4 / 4);
+    scene.style.setProperty('--intro-shift', (animate ? shift : 0) + 'px');
+  }
   cue.hidden = progress >= 0.5;
   coverButton.inert = progress >= 0.5;
   bio.inert = progress < 0.85;
@@ -129,11 +142,7 @@ function alignMobileWork() {
   const inkBottom = baseline + Math.max(...metrics.map(m => m.actualBoundingBoxDescent));
   const belowFolder = scene.querySelector('.hero').getBoundingClientRect().bottom
     - scene.querySelector('.back').getBoundingClientRect().bottom;
-  work.style.setProperty('--work-gap', (80 - belowFolder - (inkTop - bounds.top)) + 'px');
-  const naturalTop = work.getBoundingClientRect().top + window.scrollY
-    - (parseFloat(getComputedStyle(work).top) || 0);
-  introClearance = Math.max(0, (window.visualViewport?.height || window.innerHeight) - naturalTop + 1);
-  queueFolder();
+  work.style.setProperty('--work-gap', (60 - belowFolder - (inkTop - bounds.top)) + 'px');
   const border = parseFloat(getComputedStyle(tab.parentElement).borderTopWidth);
   work.style.setProperty('--files-gap', (30 + tab.offsetHeight - border - (bounds.bottom - inkBottom)) + 'px');
 }
