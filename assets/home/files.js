@@ -4,21 +4,10 @@ const narrow = matchMedia('(max-width: 660px)');
 const shortScreen = matchMedia('(max-height: 600px)');
 const coverButton = scene.querySelector('.outside');
 const openingFraction = 0.45;
-let foldTravel = 0;
-function measureFold() {
-  // Keep travel stable while the mobile address bar collapses.
-  const ruler = document.createElement('div');
-  ruler.style.cssText = 'position:absolute;height:30svh;visibility:hidden';
-  scene.append(ruler);
-  foldTravel = ruler.getBoundingClientRect().height || innerHeight * 0.3;
-  ruler.remove();
-}
-measureFold();
 let foldWidth = innerWidth;
 addEventListener('resize', () => {
   if (innerWidth === foldWidth) return;
   foldWidth = innerWidth;
-  measureFold();
   alignMobileWork();
 });
 let queued = false;
@@ -35,67 +24,73 @@ if (scene.classList.contains('spread-folder')) {
   narrow.addEventListener('change', placeBiography);
 }
 
-function openingDistance() {
-  return narrow.matches && scene.classList.contains('spread-folder')
-    ? foldTravel
-    : scene.offsetHeight * openingFraction;
+// On phones only the cover and icons animate. The browser owns all page movement.
+let phoneProgress = 0;
+let animationFrame = 0;
+function setPhoneOpen(open, instant = false) {
+  const target = Number(open);
+  if (!instant && mobileOpen === open && (animationFrame || phoneProgress === target)) return;
+  mobileOpen = open;
+  cancelAnimationFrame(animationFrame);
+  animationFrame = 0;
+  const from = phoneProgress;
+  const duration = 610 * Math.abs(target - from);
+  if (instant || motionPreference.matches || !duration) {
+    phoneProgress = target;
+    paintFolder(target, true);
+    return;
+  }
+  const start = performance.now();
+  function tick(now) {
+    const t = Math.min(1, Math.max(0, (now - start) / duration));
+    phoneProgress = from + (target - from) * t;
+    paintFolder(phoneProgress, true);
+    animationFrame = t < 1 ? requestAnimationFrame(tick) : 0;
+  }
+  animationFrame = requestAnimationFrame(tick);
 }
 
 function openFolder() {
-  if (narrow.matches && !scene.classList.contains('spread-folder')) {
-    mobileOpen = true;
-    renderFolder();
+  if (narrow.matches) {
+    setPhoneOpen(true);
     return;
   }
   const sceneTop = window.scrollY + scene.getBoundingClientRect().top;
-  window.scrollTo({ top: Math.ceil((narrow.matches ? 0 : sceneTop) + openingDistance()), behavior: motionPreference.matches ? 'instant' : 'smooth' });
+  window.scrollTo({ top: Math.ceil(sceneTop + scene.offsetHeight * openingFraction),
+    behavior: motionPreference.matches ? 'instant' : 'smooth' });
 }
 coverButton.addEventListener('click', openFolder);
 
-
-function renderFolder(renderFromScroll = false) {
+let wasPhone;
+function renderFolder(fromScroll = false) {
   queued = false;
-  if (narrow.matches && !scene.classList.contains('spread-folder')) {
-    document.documentElement.classList.remove('animated');
-    const depth = -scene.getBoundingClientRect().top;
-    if (depth > 85 || motionPreference.matches) mobileOpen = true;
-    if (window.scrollY === 0 && !motionPreference.matches && renderFromScroll) mobileOpen = false;
-    scene.classList.toggle('file-unfolded', mobileOpen);
-    scene.style.setProperty('--spread', mobileOpen ? 1 : 0);
-    coverButton.inert = mobileOpen;
-    cue.hidden = mobileOpen;
-    bio.inert = !mobileOpen;
+  const phone = narrow.matches;
+  const changed = wasPhone !== phone;
+  wasPhone = phone;
+  const animate = !motionPreference.matches && (phone || !shortScreen.matches);
+  document.documentElement.classList.toggle('animated', animate);
+  if (phone) {
+    if (changed) setPhoneOpen(window.scrollY > 8, true);
+    else if (fromScroll && window.scrollY > 8) setPhoneOpen(true);
+    else if (fromScroll && window.scrollY <= 0) setPhoneOpen(false);
+    else if (!animate) setPhoneOpen(mobileOpen, true);
     return;
   }
-  scene.classList.remove('file-unfolded');
-  const phoneFold = narrow.matches && scene.classList.contains('spread-folder');
-  const animate = !motionPreference.matches && (phoneFold || !shortScreen.matches);
-  document.documentElement.classList.toggle('animated', animate);
-  const distance = openingDistance();
-  const depth = narrow.matches ? window.scrollY : -scene.getBoundingClientRect().top;
-  let progress = animate ? Math.min(1, Math.max(0, depth / distance)) : 1;
-  if (phoneFold && !animate) progress = depth > 24 ? 1 : 0;
-  const eased = progress * progress * (3 - 2 * progress);
+  cancelAnimationFrame(animationFrame);
+  animationFrame = 0;
+  const depth = -scene.getBoundingClientRect().top;
+  const distance = scene.offsetHeight * openingFraction;
+  paintFolder(animate ? Math.min(1, Math.max(0, depth / distance)) : 1, false);
+}
 
+function paintFolder(progress, phoneFold) {
+  const eased = progress * progress * (3 - 2 * progress);
   scene.style.setProperty('--turn', (phoneFold ? -360 : -180) * eased + 'deg');
   scene.style.setProperty('--cover-layer', eased > 0.5 ? 0 : 2);
   scene.style.setProperty('--offset', (-50 + 50 * eased) + '%');
   scene.style.setProperty('--tilt', -6 * (1 - eased) + 'deg');
   scene.style.setProperty('--spread', eased);
   scene.style.setProperty('--cue-opacity', 1 - progress);
-  if (phoneFold) {
-    // Keep some upward movement during the turn. Integrate smoothstep
-    // so the page reaches native speed without a sudden release.
-    const start = distance * 0.7;
-    const span = distance * 0.9;
-    const t = Math.min(1, Math.max(0, (depth - start) / span));
-    const travel = 0.94 * (start + span / 2);
-    const shift = 0.94 * (Math.min(start, Math.max(0, depth))
-      + span * (t - t ** 3 + t ** 4 / 2));
-    const root = document.documentElement.style;
-    root.setProperty('--intro-travel', travel + 'px');
-    root.setProperty('--intro-shift', shift + 'px');
-  }
   cue.hidden = progress >= 0.5;
   coverButton.inert = progress >= 0.5;
   bio.inert = progress < 0.85;
@@ -108,8 +103,8 @@ function queueFolder() {
 }
 
 addEventListener('scroll', queueFolder, { passive: true });
-addEventListener('resize', queueFolder);
-motionPreference.addEventListener('change', queueFolder);
+addEventListener('resize', () => renderFolder());
+motionPreference.addEventListener('change', () => renderFolder());
 renderFolder();
 
 // Use the visible ink edges rather than the side bearings of the first and last letters.
