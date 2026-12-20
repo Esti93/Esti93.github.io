@@ -756,9 +756,12 @@ header .signature { width: 42px; height: auto; }
   .opening.spread-folder .folder-cue { display: none; }
   .opening.spread-folder { overflow-x: clip; }
   .animated .opening.spread-folder {
-    padding-bottom: var(--intro-shift, 0px);
+    translate: 0 var(--intro-shift, 0px);
   }
-  .animated .opening.spread-folder .hero { top: var(--intro-shift, 0px); pointer-events: auto; }
+  .animated .opening.spread-folder + #work {
+    margin-block-start: calc(var(--work-gap, 60px) + var(--intro-travel, 0px));
+    translate: 0 calc(var(--intro-shift, 0px) - var(--intro-travel, 0px));
+  }
   .opening.spread-folder + #work { margin-block-start: var(--work-gap, 60px); position: relative; }
   #work > h2 { margin-block: 0; }
   #work .stack { padding-top: var(--files-gap, 40px); }

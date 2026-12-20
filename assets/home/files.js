@@ -14,7 +14,13 @@ function measureFold() {
   ruler.remove();
 }
 measureFold();
-addEventListener('resize', measureFold);
+let foldWidth = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === foldWidth) return;
+  foldWidth = innerWidth;
+  measureFold();
+  alignMobileWork();
+});
 let queued = false;
 
 const cue = scene.querySelector('.folder-cue');
@@ -78,11 +84,17 @@ function renderFolder(renderFromScroll = false) {
   scene.style.setProperty('--spread', eased);
   scene.style.setProperty('--cue-opacity', 1 - progress);
   if (phoneFold) {
-    // Hold through the turn, then accelerate to normal scroll over 20svh.
-    const release = distance * 2 / 3;
-    const t = Math.min(1, Math.max(0, (depth - distance) / release));
-    const shift = progress * distance + release * (t - t ** 4 / 4);
-    scene.style.setProperty('--intro-shift', (animate ? shift : 0) + 'px');
+    // Keep some upward movement during the turn. Integrate smoothstep
+    // so the page reaches native speed without a sudden release.
+    const start = distance * 0.7;
+    const span = distance * 0.9;
+    const t = Math.min(1, Math.max(0, (depth - start) / span));
+    const travel = 0.94 * (start + span / 2);
+    const shift = 0.94 * (Math.min(start, Math.max(0, depth))
+      + span * (t - t ** 3 + t ** 4 / 2));
+    const root = document.documentElement.style;
+    root.setProperty('--intro-travel', travel + 'px');
+    root.setProperty('--intro-shift', shift + 'px');
   }
   cue.hidden = progress >= 0.5;
   coverButton.inert = progress >= 0.5;
@@ -147,6 +159,3 @@ function alignMobileWork() {
   work.style.setProperty('--files-gap', (30 + tab.offsetHeight - border - (bounds.bottom - inkBottom)) + 'px');
 }
 document.fonts.ready.then(alignMobileWork);
-addEventListener('resize', alignMobileWork);
-
-window.visualViewport?.addEventListener('resize', alignMobileWork);
