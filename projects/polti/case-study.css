@@ -80,7 +80,6 @@ footer { margin:0; border-color:#bebbb7; }
 .hero h1 { flex-direction:row; flex-wrap:wrap; align-items:center; gap:.22em; font-size:clamp(2.5rem,4.4vw,5.5rem); }
 .hero h1 img { width:3.3em; filter:none; }
 .device-scene { position:relative; margin:0 4% 4% 0; }
-main .cover-phone { position:absolute; right:-5%; bottom:-12%; width:21%; border:4px solid #303034; border-radius:12% / 6%; box-shadow:2px 12px 22px #0006; transform:rotate(4deg); }
 .display { box-shadow:0 22px 46px #0006; }
 .overview .jump { margin-top:.8rem; color:#ab211a; }
 .brief-story { display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:start; background:#e8e5df; }
@@ -132,4 +131,28 @@ main .cover-phone { position:absolute; right:-5%; bottom:-12%; width:21%; border
   .journey article,.journey article:nth-child(2) { grid-template-columns:1fr; gap:1.2rem; }
   .journey article:nth-child(2) figure { grid-area:auto; }
   .outcome { background-position:62% center; }
+}
+
+/* The photograph and the projected storefront share a single camera angle. */
+.hero { background:#151617; }
+.hero-grid {
+  position:relative; isolation:isolate; display:grid; grid-template-columns:1fr;
+  margin-inline:calc(-1 * var(--gutter)); padding:3rem var(--gutter);
+  min-height:0; aspect-ratio:2; overflow:hidden;
+}
+.hero h1 { display:block; font:600 clamp(1.88rem,3.48vw,4rem)/1.03 "Helvetica Neue",Arial,sans-serif; letter-spacing:-.018em; white-space:nowrap; }
+.hero .intro { position:relative; z-index:1; max-width:30vw; }
+.brand-signature { width:clamp(4.95rem,8.71vw,10.89rem); margin-top:clamp(1.2rem,2.2vw,2rem); }
+.hero .dek { max-width:27ch; margin-bottom:0; }
+.studio-photo { position:absolute; width:100%; aspect-ratio:2; top:50%; transform:translateY(-50%); overflow:hidden; background:url('../../assets/images/polti/marble-studio.webp') center/100% 100%; }
+.screen-plane { position:absolute; inset:0; transform-origin:0 0; transform:scale(var(--photo-scale,0)); }
+/* Project the 1100 × 688 viewport onto the photographed display. */
+.storefront-tour { display:block; width:1100px; max-width:none; height:688px; transform-origin:0 0; transform:matrix3d(0.4572029923, 0.07913905766, 0, -7.702795983e-05, -0.1216545316, 0.5975957132, 0, 4.679740405e-07, 0, 0, 1, 0, 1021, 42, 0, 1); }
+@media(max-width:760px) {
+  .hero-grid { aspect-ratio:auto; gap:0; padding:0; background:#151617; }
+  .hero .intro { max-width:none; padding:2rem var(--gutter) 1.2rem; }
+  .hero h1 { font-size:clamp(1.96rem,7.2vw,3.6rem); }
+  .brand-signature { width:clamp(4.85rem,17.8vw,8.9rem); }
+  .hero .dek { max-width:32ch; }
+  .studio-photo { position:relative; top:auto; transform:none; width:142%; margin-left:-42%; }
 }

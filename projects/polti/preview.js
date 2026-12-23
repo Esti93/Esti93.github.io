@@ -61,3 +61,26 @@ new IntersectionObserver(([entry]) => {
 }, { threshold: 0.35 }).observe(section);
 document.addEventListener('visibilitychange', sync);
 reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) stop(); });
+
+const tour = document.querySelector('.storefront-tour');
+const studioPhoto = tour.closest('.studio-photo');
+new ResizeObserver(([entry]) => {
+  // The screen projection is calibrated in pixels of the 1774px-wide photograph.
+  studioPhoto.style.setProperty('--photo-scale', entry.contentRect.width / 1774);
+}).observe(studioPhoto);
+let tourInView = false;
+
+function updateTour() {
+  if (tourInView && !document.hidden && !reducedMotion.matches) {
+    tour.play().catch(() => { /* Keep the poster if autoplay is unavailable. */ });
+  } else {
+    tour.pause();
+  }
+}
+
+new IntersectionObserver(([entry]) => {
+  tourInView = entry.isIntersecting;
+  updateTour();
+}, { threshold: 0.25 }).observe(tour);
+document.addEventListener('visibilitychange', updateTour);
+reducedMotion.addEventListener('change', updateTour);
