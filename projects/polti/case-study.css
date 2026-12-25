@@ -13,14 +13,14 @@ a:focus-visible,summary:focus-visible,.scroll-phone:focus-visible { outline:3px 
 .hero { background:linear-gradient(120deg,#bc1914 0%,#e32119 43%,#ef4233 100%); color:white; overflow:hidden; }
 .trail,figcaption,.hint,dt { font:500 var(--label)/1.45 ui-monospace,Menlo,monospace; }
 .trail { display:flex; align-items:end; justify-content:space-between; padding-top:.75rem; border-bottom:1px solid #ffffff60; }
-.trail a,.jump { display:inline-flex; min-height:44px; align-items:center; text-decoration:none; }
+.trail a { display:inline-flex; min-height:44px; align-items:center; text-decoration:none; }
 .trail span { background:#f7e7d6; color:var(--ink); border-radius:8px 8px 0 0; padding:.45rem 1.25rem; }
 .hero-grid { display:grid; grid-template-columns:.85fr 1.55fr; gap:5%; align-items:center; min-height:min(76svh,800px); padding-block:clamp(3.5rem,8vw,8rem); }
 .eyebrow { font:600 var(--label)/1.45 ui-monospace,Menlo,monospace; letter-spacing:.11em; text-transform:uppercase; margin-bottom:1.1rem; }
 h1 img { max-width:4.1em; filter:brightness(0) invert(1); }
 .dek { font-size:var(--subheading); line-height:1.3; max-width:23ch; margin:1.6rem 0; }
-.jump,.visit { font-weight:600; }
-.jump:hover,.trail a:hover { text-decoration:underline; }
+.visit { font-weight:600; }
+.trail a:hover { text-decoration:underline; }
 .laptop { position:relative; margin-inline:3%; transform:perspective(1500px) rotateY(-7deg) rotateX(3deg) rotateZ(-2deg); }
 .display { border:clamp(5px,.8vw,12px) solid #19191c; border-radius:14px 14px 5px 5px; overflow:hidden; background:#19191c; box-shadow:0 25px 50px #65090066; }
 .camera { width:4px; height:4px; margin:-3px auto 3px; border-radius:50%; background:#46484e; }
@@ -34,8 +34,9 @@ h2 { font:600 var(--heading)/.98 Rubik,Arial,sans-serif; letter-spacing:-.065em;
 .chapter p:not(.eyebrow,.hint) { max-width:49ch; }
 .chapter h2 + p { margin-top:1.5rem; }
 .overview,.split,.mobile-chapter,.system { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:8%; }
+.overview { align-items:start; row-gap:1.5rem; }
 .overview dl { margin:0; padding:0; display:grid; grid-template-columns:auto 1fr; border:0; gap:0; }
-.overview dt,.overview dd { border-bottom:1px solid var(--divider); padding-block:1rem; }
+.overview dt,.overview dd { display:flex; align-items:center; border-bottom:1px solid var(--divider); padding-block:1rem; }
 .overview dt { color:var(--muted); padding-right:2rem; }
 .challenge { background:var(--ink); color:white; }
 .challenge .eyebrow { color:#ff9882; }
@@ -61,11 +62,27 @@ figcaption { margin-top:.8rem; }
 .system img { border-radius:4px; }
 .gallery { grid-template-columns:repeat(3,1fr); }
 .visit { display:inline-flex; align-items:center; margin-top:2rem; background:var(--action); color:white; padding:.85rem 1.4rem; border-radius:2rem; text-decoration:none; }
+.return-link, .visit, .contact-link { gap:.45em; }
+.return-link::before, .visit::after, .contact-link::after {
+  content:"";
+  flex:none;
+  width:1.15em;
+  height:1.15em;
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h18m-7-7 7 7-7 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.return-link::before { transform:rotate(180deg); }
 .visit:hover { background:#96130d; }
 footer { margin:0; border-color:var(--divider); }
+@media (min-width:761px) {
+  .overview-copy { grid-column:1; }
+  .overview dt:first-of-type, .overview dd:first-of-type { padding-top:0; }
+}
 @media(max-width:760px) {
+  .overview dl { margin-top:.2rem; }
   :root { --gutter:5vw; }
-  .hero-grid,.overview,.split,.mobile-chapter,.system { grid-template-columns:1fr; gap:1.7rem; }
+  .overview { grid-template-columns:1fr; }
+  .hero-grid,.split,.mobile-chapter,.system { grid-template-columns:1fr; gap:1.7rem; }
   .hero-grid { padding-block:2.4rem 3rem; min-height:0; }
   h1 img { width:3.25em; }
   .dek { max-width:28ch; margin:1rem 0 .3rem; }
@@ -83,7 +100,6 @@ footer { margin:0; border-color:var(--divider); }
 .hero h1 img { width:3.3em; filter:none; }
 .device-scene { position:relative; margin:0 4% 4% 0; }
 .display { box-shadow:0 22px 46px #0006; }
-.overview .jump { margin-top:.8rem; color:var(--action); }
 .brief-story { display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:start; background:var(--panel); }
 .brief-intro h2 { text-wrap:balance; }
 .goals h3,.journey h3 { margin:0; font-size:var(--subheading); line-height:1.14; }
