@@ -92,3 +92,56 @@ new IntersectionObserver(([entry]) => {
 }, { threshold: 0.25 }).observe(tour);
 document.addEventListener('visibilitychange', updateTour);
 reducedMotion.addEventListener('change', updateTour);
+
+// Keep a separate count so scrolling past one sample never uses up another's turns.
+const details = Array.from(document.querySelectorAll('.product-zoom, .button-samples span'),
+  element => ({ element, visible: false, count: 0, ready: 0 }));
+let detailTimer;
+let activeDetail;
+
+function scheduleDetail() {
+  clearTimeout(detailTimer);
+  const enabled = !reducedMotion.matches && !document.hidden;
+  if (activeDetail) {
+    if (enabled && activeDetail.visible) {
+      detailTimer = setTimeout(finishDetail, Math.max(0, activeDetail.end - performance.now()));
+      return;
+    }
+    activeDetail.element.classList.remove('is-active');
+    activeDetail = null;
+  }
+  if (!enabled) return;
+
+  const next = details.filter(item => item.visible && item.count < 3)
+    .sort((a, b) => a.count - b.count)[0];
+  if (!next) return;
+  detailTimer = setTimeout(() => {
+    activeDetail = next;
+    next.element.classList.add('is-active');
+    next.end = performance.now() + 750;
+    detailTimer = setTimeout(finishDetail, 750);
+  }, Math.max(350, next.ready - performance.now()));
+}
+
+function finishDetail() {
+  activeDetail.element.classList.remove('is-active');
+  activeDetail.count++;
+  const round = activeDetail.count;
+  activeDetail = null;
+  if (details.every(item => !item.visible || item.count >= round)) {
+    for (const item of details) {
+      if (item.visible) item.ready = performance.now() + 2300;
+    }
+  }
+  scheduleDetail();
+}
+
+const detailObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    details.find(item => item.element === entry.target).visible = entry.intersectionRatio >= 0.4;
+  }
+  scheduleDetail();
+}, { threshold: 0.4, rootMargin: '-60px 0px 0px' });
+details.forEach(item => detailObserver.observe(item.element));
+document.addEventListener('visibilitychange', scheduleDetail);
+reducedMotion.addEventListener('change', scheduleDetail);

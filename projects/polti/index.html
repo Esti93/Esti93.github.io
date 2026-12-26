@@ -22,7 +22,7 @@
     .portfolio-nav .signature { width: 42px; height: auto; }
     @media (max-width: 660px) { .portfolio-nav { font-size: 13px; } }
   </style>
-  <link rel="stylesheet" href="case-study.css?v=polti-studio-18">
+  <link rel="stylesheet" href="case-study.css?v=polti-studio-22">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -77,10 +77,54 @@
         </div>
       </div>
     </section>
-    <section class="chapter language"><div class="split"><div><p class="eyebrow">Visual language</p><h2>A system built<br>around the interface.</h2></div><p>I&nbsp;carried Polti’s red into navigation, prices and purchase buttons. Pale grey backdrops and matching corner radii brought very different product photographs into the same family.</p></div>
-      <div class="samples"><figure class="cards"><img src="../../assets/images/polti/design-card-variants.webp" alt="Six product photo treatments from the Figma components board" loading="lazy"><figcaption>Product imagery · Component variants</figcaption></figure>
-      <figure class="controls"><img src="../../assets/images/polti/purchase-controls.webp" alt="Product title, price, feature icons, quantity stepper and red add-to-cart button" loading="lazy"><figcaption>Type hierarchy, icons &amp; purchase controls</figcaption></figure>
-      <div class="swatches" aria-label="Storefront colors"><span>Polti red</span><span>Charcoal</span><span>Pale grey</span></div></div>
+    <section class="chapter language" aria-labelledby="language-title">
+      <div class="split">
+        <div><p class="eyebrow">Visual language</p><h2 id="language-title">Polti, down to<br>the details.</h2></div>
+        <p>I&nbsp;translated Polti’s visual identity into a consistent shopping experience, using its signature red, clean product imagery and subtle interactions across the store.</p>
+      </div>
+      <div class="identity-board">
+        <figure class="product-zoom">
+          <img src="../../assets/images/polti/vaporella-next.webp" alt="White Polti Vaporella steam iron with green trim on a neutral background" loading="lazy" width="720" height="720">
+        </figure>
+        <div class="palette" role="group" aria-label="Polti color palette">
+          <div class="polti-red">
+            <img src="../../assets/images/polti/logo.svg" alt="Polti" loading="lazy">
+            <span>Polti Red</span><span>#E32119</span>
+          </div>
+          <div><span>Charcoal</span><span>#23262F</span></div>
+          <div><span>Pale Grey</span><span>#EAEAEA</span></div>
+        </div>
+      </div>
+      <div class="component-board">
+        <figure>
+          <figcaption>Button states</figcaption>
+          <div class="button-samples" lang="he" dir="rtl">
+            <span>לעמוד הקטגוריה</span>
+            <span>לרכישה</span>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Product features &amp; services</figcaption>
+          <div class="feature-icons" lang="he" dir="rtl">
+            <ul class="specs">
+              <li><span class="badge" aria-hidden="true">STEAM<img src="../../assets/images/polti/feature-steam.svg" alt="">PULSE</span>
+                <span>טכנולוגיית<br><bdi>STEAM PULSE</bdi></span></li>
+              <li><span class="badge" aria-hidden="true">UP TO<strong>7.2</strong>BAR</span>
+                <span>לחץ קיטור עוצמתי<br>של 7.2 בר</span></li>
+              <li><span class="badge"><img src="../../assets/images/polti/feature-anti-calc.svg" alt=""></span>
+                <span>מערכת <bdi>ANTI-CALC</bdi><br>לניקוי אבנית בקלות</span></li>
+              <li><span class="badge"><img src="../../assets/images/polti/feature-fluid.svg" alt=""></span>
+                <span>טכנולוגיית<br><bdi>FLUID CURVE 360°</bdi></span></li>
+            </ul>
+            <ul class="services">
+              <li><img src="../../assets/images/polti/feature-clock.svg" alt="">עד 7 ימי אספקה</li>
+              <li><img src="../../assets/images/polti/feature-card.svg" alt="">עד 12 תשלומים</li>
+              <li><img src="../../assets/images/polti/feature-shield.svg" alt="">תשלום מאובטח</li>
+              <li><img src="../../assets/images/polti/feature-package.svg" alt="">משלוח מהיר 99 ₪</li>
+            </ul>
+          </div>
+        </figure>
+      </div>
     </section>
     <section class="chapter home"><div class="split"><div><p class="eyebrow">Homepage / From concept to design</p><h2>Finding the order<br>of the homepage.</h2></div><div><p>I&nbsp;explored three wireframes before combining the header from options 2 and 3 with the brand introduction and featured products from option 1. The final page grew to include category links and editorial content.</p></div></div>
       <div class="home-layout"><figure><a class="screen" href="../../assets/images/polti/design-home.webp" aria-label="Enlarge Full desktop homepage design"><img loading="lazy" src="../../assets/images/polti/design-home.webp" alt="Full desktop homepage design"></a><figcaption>Full homepage · Select to enlarge</figcaption></figure><div class="home-details"><figure><a class="screen" href="../../assets/images/polti/home-categories.webp" aria-label="Enlarge Photographic category tiles in the homepage layout"><img loading="lazy" src="../../assets/images/polti/home-categories.webp" alt="Photographic category tiles in the homepage layout"></a><figcaption>Category navigation · Four visual entry points</figcaption></figure><figure><a class="screen" href="../../assets/images/polti/home-articles.webp" aria-label="Enlarge Article cards with photography, headlines and short excerpts"><img loading="lazy" src="../../assets/images/polti/home-articles.webp" alt="Article cards with photography, headlines and short excerpts"></a><figcaption>Editorial content · A place for product guides</figcaption></figure></div></div></section>
@@ -95,7 +139,7 @@
     <section class="chapter outcome"><p class="eyebrow">Final outcome</p><h2>From Figma<br>to storefront.</h2><p>I&nbsp;handed over the desktop and mobile designs, reusable components and individual labels for development. The Hebrew storefront is now live.</p>
       <a class="visit" href="https://polti-israel.co.il/" target="_blank" rel="noopener">Visit live website</a><small>Independent UX/UI design by Esti Yamin, commissioned through Digidam.</small></section>
   </main>
-  <script defer src="preview.js?v=5"></script>
+  <script defer src="preview.js?v=8"></script>
   <footer><a class="return-link" href="../../index.html#work">Selected files</a><a class="contact-link" href="../../index.html#contact">Get in touch</a></footer>
 </body>
 </html>
