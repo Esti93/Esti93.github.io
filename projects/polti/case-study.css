@@ -100,8 +100,9 @@ footer { margin:0; border-color:var(--divider); }
 .hero h1 img { width:3.3em; filter:none; }
 .device-scene { position:relative; margin:0 4% 4% 0; }
 .display { box-shadow:0 22px 46px #0006; }
-.brief-story { display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:start; background:var(--panel); }
-.brief-intro h2 { text-wrap:balance; }
+.brief-story { background:var(--panel); }
+.brief-columns { display:grid; grid-template-columns:1fr 1fr; gap:8%; align-items:baseline; }
+.brief-intro h2,.goals li { text-wrap:balance; }
 .goals h3,.journey h3 { margin:0; font-size:var(--subheading); line-height:1.14; }
 .goals ul { padding:0; list-style:none; margin:.7rem 0 0; }
 .goals li { border-top:1px solid var(--divider); padding:.62rem 0 .62rem 1rem; position:relative; }
@@ -134,7 +135,7 @@ footer { margin:0; border-color:var(--divider); }
 .outcome { background:linear-gradient(90deg,#171b1df5,#272a2be6 46%,#21242573),url('../../assets/images/polti/steam.webp') center/cover; color:white; }
 .outcome small { font-size:var(--label); display:block; margin-top:2.3rem; color:var(--bg); }
 @media(max-width:760px) {
-  .hero-grid,.brief-story { grid-template-columns:1fr; gap:1.8rem; }
+  .hero-grid,.brief-columns { grid-template-columns:1fr; gap:1.8rem; }
   .hero-grid { min-height:0; padding-bottom:3.6rem; }
   .samples { grid-template-columns:1fr; }
   .samples .controls { grid-area:auto; }
