@@ -35,9 +35,12 @@ h2 { font:600 var(--heading)/.98 Rubik,Arial,sans-serif; letter-spacing:-.065em;
 .chapter h2 + p { margin-top:1.5rem; }
 .overview,.split,.system { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:8%; }
 .overview { align-items:start; row-gap:1.5rem; }
-.overview dl { margin:0; padding:0; display:grid; grid-template-columns:auto 1fr; border:0; gap:0; }
+.overview dl { container-type:inline-size; margin:0; padding:0; display:grid; grid-template-columns:auto 1fr; border:0; gap:0; }
 .overview dt,.overview dd { display:flex; align-items:center; border-bottom:1px solid var(--divider); padding-block:1rem; }
 .overview dt { color:var(--muted); padding-right:2rem; }
+@container (max-width: 22rem) {
+  .overview dt { max-width:8rem; padding-right:1rem; }
+}
 .challenge { background:var(--ink); color:white; }
 .challenge .eyebrow { color:#ff9882; }
 .challenge h2 { max-width:29ch; font-size:clamp(2rem,3.7vw,4.4rem); line-height:1.09; }
@@ -250,13 +253,48 @@ footer { margin:0; border-color:var(--divider); }
   .sheet-articles { --start:var(--last-phone); }
 
 }
-.outcome { background:linear-gradient(90deg,#171b1df5,#272a2be6 46%,#21242573),url('../../assets/images/polti/steam.webp') center/cover; color:white; }
-.outcome small { font-size:var(--label); display:block; margin-top:2.3rem; color:var(--bg); }
+.outcome {
+  position:relative; isolation:isolate; overflow:hidden; color:white; background:#0c0c0d;
+  min-height:min(46vw,860px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+}
+.outcome h2 + p { width:min(43vw,47ch); text-wrap:balance; }
+.outcome-photo {
+  --still:url('../../assets/images/polti/outcome-marble.webp');
+  position:absolute; z-index:-1; width:min(100%,1860px); aspect-ratio:2;
+  right:0; top:50%; transform:translateY(-50%); background:var(--still) center/cover;
+  mask-image:linear-gradient(90deg,transparent,#000 25%);
+}
+/* Use the wisp above the hose, fading its edges into the still. */
+@media (prefers-reduced-motion:no-preference) {
+  .outcome-photo::before,.outcome-photo::after {
+    content:""; position:absolute; left:64%; top:0; width:16%; height:17%;
+    background:var(--still) 76.19% 0 / 625% auto;
+    mask-image:radial-gradient(ellipse closest-side,#000 28%,transparent);
+    mix-blend-mode:screen; animation:steam-rise 7s ease-in-out infinite;
+  }
+  .outcome-photo::after { animation-delay:-3.5s; }
+}
+@keyframes steam-rise {
+  from { opacity:0; transform:translate(-16%,40%) scale(.8); }
+  42% { opacity:.58; }
+  to { opacity:0; transform:translate(7%,-38%) scale(1.2); }
+}
+@media (min-width:761px) and (max-width:1050px) {
+  .outcome-photo { mask-image:linear-gradient(transparent,#000 12% 88%,transparent); }
+}
+@media (max-width:760px) {
+  .chapter.outcome { padding-bottom:96vw; }
+  .outcome h2 + p { width:100%; }
+  .outcome-photo {
+    width:183%; right:0; top:auto; bottom:0; transform:none;
+    mask-image:linear-gradient(transparent,#000 17%);
+  }
+}
 @media(max-width:760px) {
   .hero-grid,.brief-columns { grid-template-columns:1fr; gap:1.8rem; }
   .hero-grid { min-height:0; padding-bottom:3.6rem; }
 
-  .outcome { background-position:62% center; }
+
 }
 
 /* The photograph and the projected storefront share a single camera angle. */
