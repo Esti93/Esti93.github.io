@@ -77,7 +77,7 @@ document.addEventListener('visibilitychange', updateTour);
 reducedMotion.addEventListener('change', updateTour);
 
 // Keep a separate count so scrolling past one sample never uses up another's turns.
-const details = Array.from(document.querySelectorAll('.product-zoom, .button-samples span, .model'),
+const details = Array.from(document.querySelectorAll('.product-zoom, .button-samples span, .model, .gallery-angle'),
   element => ({ element, visible: false, count: 0, ready: 0 }));
 let detailTimer;
 let activeDetail;
@@ -100,9 +100,15 @@ function scheduleDetail() {
   if (!next) return;
   detailTimer = setTimeout(() => {
     activeDetail = next;
+    if (next.element.matches('.gallery-angle')) {
+      Array.from(next.element.children).forEach((image, index) => {
+        image.classList.toggle('current', index === next.count);
+      });
+    }
     next.element.classList.add('is-active');
-    next.end = performance.now() + 750;
-    detailTimer = setTimeout(finishDetail, 750);
+    const hold = next.element.matches('.gallery-angle') ? 1800 : 750;
+    next.end = performance.now() + hold;
+    detailTimer = setTimeout(finishDetail, hold);
   }, Math.max(350, next.ready - performance.now()));
 }
 

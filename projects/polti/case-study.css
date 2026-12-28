@@ -217,7 +217,7 @@ footer { margin:0; border-color:var(--divider); }
   position:relative; max-width:1300px; margin:clamp(3rem,6vw,6rem) auto 0;
   container-type:inline-size;
 }
-.home-showcase a { display:block; cursor:zoom-in; box-shadow:0 1.5cqw 3cqw #0006; }
+.home-showcase figure { display:block; box-shadow:0 1.5cqw 3cqw #0006; }
 .desktop-sheet { position:relative; width:59%; margin:auto; }
 .desktop-sheet::after,.mobile-sheet::after {
   content:""; position:absolute; pointer-events:none; box-sizing:content-box;
@@ -242,7 +242,6 @@ footer { margin:0; border-color:var(--divider); }
 .sheet-products { --start:19.5%; --from:795; }
 .sheet-categories { --start:37%; --from:1517; }
 .sheet-articles { --start:63%; --from:3050; }
-.home-showcase a:focus-visible { outline:3px solid #ffda5c; outline-offset:1.2cqw; }
 @media (max-width:760px) {
   .home-showcase { margin-inline:2vw; --last-phone:68%; }
   .desktop-sheet { width:77%; margin-left:0; }
@@ -254,41 +253,15 @@ footer { margin:0; border-color:var(--divider); }
 
 }
 .outcome {
-  position:relative; isolation:isolate; overflow:hidden; color:white; background:#0c0c0d;
-  min-height:min(46vw,860px); display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
+  background:linear-gradient(90deg,#171b1df5,#272a2be6 46%,#21242573),url('../../assets/images/polti/steam.webp') center/cover;
+  color:white;
 }
-.outcome h2 + p { width:min(43vw,47ch); text-wrap:balance; }
-.outcome-photo {
-  --still:url('../../assets/images/polti/outcome-marble.webp');
-  position:absolute; z-index:-1; width:min(100%,1860px); aspect-ratio:2;
-  right:0; top:50%; transform:translateY(-50%); background:var(--still) center/cover;
-  mask-image:linear-gradient(90deg,transparent,#000 25%);
-}
-/* Use the wisp above the hose, fading its edges into the still. */
-@media (prefers-reduced-motion:no-preference) {
-  .outcome-photo::before,.outcome-photo::after {
-    content:""; position:absolute; left:64%; top:0; width:16%; height:17%;
-    background:var(--still) 76.19% 0 / 625% auto;
-    mask-image:radial-gradient(ellipse closest-side,#000 28%,transparent);
-    mix-blend-mode:screen; animation:steam-rise 7s ease-in-out infinite;
-  }
-  .outcome-photo::after { animation-delay:-3.5s; }
-}
-@keyframes steam-rise {
-  from { opacity:0; transform:translate(-16%,40%) scale(.8); }
-  42% { opacity:.58; }
-  to { opacity:0; transform:translate(7%,-38%) scale(1.2); }
-}
-@media (min-width:761px) and (max-width:1050px) {
-  .outcome-photo { mask-image:linear-gradient(transparent,#000 12% 88%,transparent); }
-}
-@media (max-width:760px) {
-  .chapter.outcome { padding-bottom:96vw; }
+.outcome h2 { letter-spacing:-.035em; line-height:1.1; }
+.outcome h2 span { display:block; }
+.outcome h2 + p { width:min(44vw,46ch); text-wrap:balance; }
+@media(max-width:760px) {
+  .outcome { background-position:62% center; }
   .outcome h2 + p { width:100%; }
-  .outcome-photo {
-    width:183%; right:0; top:auto; bottom:0; transform:none;
-    mask-image:linear-gradient(transparent,#000 17%);
-  }
 }
 @media(max-width:760px) {
   .hero-grid,.brief-columns { grid-template-columns:1fr; gap:1.8rem; }
@@ -298,25 +271,38 @@ footer { margin:0; border-color:var(--divider); }
 }
 
 /* The photograph and the projected storefront share a single camera angle. */
-.hero { background:#151617; }
+.hero {
+  background:#101113;
+}
 .hero-grid {
   position:relative; isolation:isolate; display:grid; grid-template-columns:1fr;
   margin-inline:calc(-1 * var(--gutter)); padding:3rem var(--gutter);
   min-height:0; aspect-ratio:2; overflow:hidden;
+  background:linear-gradient(95deg,#0005,transparent 58%),url('../../assets/images/polti/charcoal-table.webp') center/100% 100%;
 }
 .hero h1 { display:block; font:600 clamp(1.88rem,3.48vw,4rem)/1.03 Rubik,Arial,sans-serif; letter-spacing:-.018em; white-space:nowrap; }
 .hero .intro { position:relative; z-index:1; max-width:30vw; }
 .brand-signature { width:clamp(4.95rem,8.71vw,10.89rem); margin-top:clamp(1.2rem,2.2vw,2rem); }
-.hero .dek { max-width:27ch; margin-bottom:0; }
-.studio-photo { position:absolute; width:100%; aspect-ratio:2; top:50%; transform:translateY(-50%); overflow:hidden; background:url('../../assets/images/polti/marble-studio.webp') center/100% 100%; }
+.hero .dek { text-wrap:balance; max-width:27ch; margin-bottom:0; }
+.studio-photo {
+  position:absolute; width:100%; aspect-ratio:2; top:50%; transform:translateY(-50%);
+  filter:drop-shadow(.45vw .65vw .22vw #000c) drop-shadow(1.8vw .5vw 1.2vw #0007);
+}
+.studio-photo::before {
+  content:""; position:absolute; inset:0;
+  background:url('../../assets/images/polti/marble-studio.webp') center/100% 100%;
+  clip-path:polygon(57.046% 4.510%, 57.497% 3.157%, 58.174% 2.931%, 93.799% 13.754%, 94.589% 14.656%, 94.701% 16.009%, 88.952% 70.575%, 88.613% 72.153%, 76.550% 98.760%, 75.648% 99.662%, 74.295% 99.662%, 33.258% 78.692%, 32.582% 77.339%, 32.694% 76.212%, 52.198% 53.439%);
+}
 .screen-plane { position:absolute; inset:0; transform-origin:0 0; transform:scale(var(--photo-scale,0)); }
 /* Project the 1100 × 688 viewport onto the photographed display. */
 .storefront-tour { display:block; width:1100px; max-width:none; height:688px; transform-origin:0 0; transform:matrix3d(0.4572029923, 0.07913905766, 0, -7.702795983e-05, -0.1216545316, 0.5975957132, 0, 4.679740405e-07, 0, 0, 1, 0, 1021, 42, 0, 1); }
 @media(max-width:760px) {
-  .hero {
-    background:
-      linear-gradient(105deg,rgba(0,0,0,.38),rgba(0,0,0,.1)),
-      url('../../assets/images/polti/marble-studio.webp') 5% bottom / 310% 115% no-repeat #151617;
+  .hero { background:#101113 url('../../assets/images/polti/charcoal-table.webp') left top / 330% 130% no-repeat; }
+  .hero .hero-grid { background:none; }
+  .hero-grid::before {
+    content:""; position:absolute; inset:auto 0 0; height:71vw;
+    background:url('../../assets/images/polti/charcoal-table.webp') right bottom / 142% 100%;
+    mask-image:linear-gradient(transparent,#000 36%);
   }
   .hero-grid { aspect-ratio:auto; gap:0; padding:0; }
   .hero .intro { max-width:none; padding:2rem var(--gutter) 1.2rem; }
@@ -327,20 +313,11 @@ footer { margin:0; border-color:var(--divider); }
     position:relative; top:auto; transform:none; width:142%; margin-left:-42%;
     background:none;
   }
-  .studio-photo::before {
-    content:""; position:absolute; inset:0;
-    background:
-      linear-gradient(165deg,#151617d9,transparent 43%),
-      url('../../assets/images/polti/marble-studio.webp') center/100% 100% no-repeat;
-    mask-image:
-      radial-gradient(ellipse 32% 36% at 67% 37%,#000 72%,transparent 100%),
-      linear-gradient(174deg,transparent 18%,#000 42%);
-  }
 }
 
 /* Light fabric panels echo the charcoal homepage backdrop. */
 .experience { --space:clamp(4rem,9vw,10rem); overflow:clip; background:var(--bg); }
-.experience header,.closer,.handsets,.brand-pages { text-align:center; }
+.experience header,.handsets { text-align:center; }
 .experience h3 { letter-spacing:-.035em; text-wrap:balance; }
 .experience p:not(.eyebrow) { margin:1rem auto 0; text-wrap:pretty; }
 .experience article,.handsets { position:relative; isolation:isolate; margin-top:var(--space); }
@@ -350,27 +327,93 @@ footer { margin:0; border-color:var(--divider); }
   filter:grayscale(1) invert(1) sepia(.09); opacity:.7;
 }
 .range::before { inset-block:-12% -6%; mask-image:linear-gradient(transparent,#000 23% 76%,transparent); }
-.range,.basket { display:grid; grid-template-columns:30% 60%; gap:10%; align-items:center; }
+.range { display:grid; grid-template-columns:30% 60%; gap:10%; align-items:center; }
 .experience .range { margin-top:calc(var(--space) * .7); }
 .display-shot {
-  position:relative; display:block; cursor:zoom-in; border-radius:.6vw; background:white;
+  position:relative; display:block; border-radius:.6vw; background:white;
   box-shadow:0 2px 3px #24262b18,0 1.4vw 3vw -1vw #24262b45;
 }
 .display-shot > img { border-radius:inherit; }
 .range .display-shot { transform:perspective(1500px) rotateY(-7deg) rotateZ(2deg); }
 .cutout { position:absolute; overflow:hidden; box-shadow:0 1vw 2.4vw #24262b36; border-radius:.7vw; }
 .model { width:30%; left:8%; bottom:-4%; background:white; }
-
-.closer .display-shot { width:86%; margin:4.5% auto 0; }
-@media(prefers-reduced-motion:no-preference) {
+@media (prefers-reduced-motion:no-preference) {
   .model { transition:transform .55s ease; }
-  .cutout.is-active,.display-shot:focus-visible .cutout { transform:translateY(-5%) scale(1.055); }
+  .model.is-active { transform:translateY(-5%) scale(1.055); }
 }
-@media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  .display-shot:hover .cutout { transform:translateY(-5%) scale(1.055); }
+
+/* The laptop and browser frames scale with their screenshots. */
+.closer::before {
+  content:""; position:absolute; inset:-4rem calc(-1 * var(--gutter)) calc(-1 * var(--space)); z-index:-1;
+  background:url('../../assets/images/polti/charcoal-steam.webp') center 12%/cover;
+  filter:grayscale(1) invert(1) sepia(.1); opacity:.6;
+  mask-image:linear-gradient(transparent,#000 30%,#000 75%,transparent);
 }
-.basket { grid-template-columns:64% 26%; }
-.basket .display-shot { grid-area:1/1; }
+.chapter .closer h3 + p { margin:1rem 0 0; text-wrap:balance; }
+.product-laptop {
+  position:relative; width:76%; margin:5% auto 0; container-type:inline-size;
+
+}
+.product-viewport {
+  padding:1.4% 1.25% 2%; border-radius:1.9cqw 1.9cqw .5cqw .5cqw;
+  background:#101012; border:2px solid #737479; box-shadow:0 1vw 2vw #1112;
+}
+.product-laptop::after {
+  content:""; display:block; height:2.6cqw; margin:-.4cqw -9% 0; position:relative;
+  background:linear-gradient(90deg,#626367,#fafafa 2%,#acaeb2 9%,#e1e1e1 49%,#a6a7aa 92%,#eee 98%,#555);
+  border-radius:.3cqw .3cqw 5cqw 5cqw / .3cqw .3cqw 2cqw 2cqw;
+  box-shadow:inset 0 -.7cqw .5cqw #0007,0 1cqw 1.4cqw #0004;
+}
+.product-laptop::before {
+  content:""; position:absolute; bottom:1.6cqw; left:42%; width:16%; height:1cqw;
+  background:linear-gradient(90deg,#666,#aaa 9%,#ccc 90%,#666); z-index:1; border-radius:0 0 1cqw 1cqw;
+}
+.product-page { position:relative; }
+/* Keep the gallery panel and controls fixed while only the product changes. */
+.gallery-angle {
+  position:absolute; inset:19.72% 18.85% 37.95% 50.83%;
+  background:#eaeaea; clip-path:inset(2% round 4%);
+}
+.gallery-angle::before,.gallery-angle::after {
+  content:""; position:absolute; inset:0;
+  background:url('../../assets/images/polti/design-product.webp') 72.95% 34.2% / 329.82% auto no-repeat;
+}
+.gallery-angle::after {
+  mask-image:radial-gradient(circle at 6.5% 50%,black 4.3%,transparent 4.7%),
+    radial-gradient(circle at 93.55% 50%,black 3.98%,transparent 4.16%),
+    radial-gradient(circle at 6.5% 8%,black 4%,transparent 4.4%),
+    radial-gradient(circle at 18.5% 8%,black 4%,transparent 4.4%);
+}
+.gallery-angle img {
+  position:absolute; inset:5%; width:90%; height:90%; opacity:0;
+  mask-image:radial-gradient(ellipse 54% 58%,#000 88%,transparent);
+}
+/* Match the base and handle height across the differently cropped photos. */
+.gallery-angle img:nth-child(1) { transform:translateY(-.5%) scale(1.015); }
+.gallery-angle img:nth-child(2) { transform:translate(-.5%,4%) scale(1.135); }
+.gallery-angle img:nth-child(3) { transform:translate(1%,-.25%) scale(1.08); }
+@media(prefers-reduced-motion:no-preference) {
+
+  .gallery-angle::before,.gallery-angle img { transition:opacity .4s ease; }
+  .gallery-angle.is-active::before { opacity:0; }
+  .gallery-angle.is-active img.current { opacity:1; }
+}
+.brand-pages { padding-block:calc(var(--space)*.75); color:white; }
+.brand-pages::before {
+  content:""; position:absolute; inset:0 calc(-1 * var(--gutter)); z-index:-1;
+  background:linear-gradient(90deg,#10111326,#101113a6),url('../../assets/images/polti/charcoal-steam.webp') center 70%/cover;
+}
+.brand-pages figure {
+  overflow:hidden; border-radius:clamp(5px,.8vw,14px); container-type:inline-size;
+}
+.brand-pages figure::before {
+  content:""; display:block; height:4cqw;
+  background:radial-gradient(circle at 2.6% 50%,#aaa .55cqw,transparent .62cqw),
+    radial-gradient(circle at 4.6% 50%,#aaa .55cqw,transparent .62cqw),
+    radial-gradient(circle at 6.6% 50%,#aaa .55cqw,transparent .62cqw),#efefef;
+}
+.brand-pages figure img { border-radius:0; }
+.experience .handsets { margin-top:0; }
 .handsets { padding-block:calc(var(--space)*.7); margin-bottom:calc(-1 * clamp(3.4rem,6.5vw,7rem)); }
 .handsets::before { transform:scaleX(-1); }
 .devices { display:flex; align-items:start; justify-content:space-between; width:min(94%,1100px); margin:0 auto 3rem; }
@@ -379,16 +422,14 @@ footer { margin:0; border-color:var(--divider); }
   box-shadow:0 0 0 1px #aaa,0 0 0 3px var(--ink),0 2vw 3vw -1vw #24262b61;
 }
 .devices .phone:not(:nth-child(2)) { margin-top:7%; }
-.experience .brand-pages { padding-top:calc(var(--space)*.25); }
-.brand-pages div { display:flex; align-items:flex-start; margin-top:5%; }
-.brand-pages a { width:52%; flex:none; }
-.brand-pages a + a { margin:12% 0 0 -4%; }
-.brand-pages a:focus-visible { z-index:1; }
+.brand-pages::before { background-position:center 80%; }
+.brand-pages div { display:flex; align-items:flex-start; gap:4%; margin-top:5%; }
+.brand-pages figure { width:48%; flex:none; }
+.brand-pages figure + figure { margin-top:19%; }
 @media(max-width:760px) {
-  .range,.basket { display:flex; flex-direction:column; gap:2rem; text-align:center; }
+  .range { display:flex; flex-direction:column; gap:2rem; text-align:center; }
   .range .display-shot { width:94%; margin-left:0; }
-  .closer .display-shot { margin-top:2rem; width:100%; }
-  .basket .display-shot { width:100%; }
+  .product-laptop { margin-top:2rem; width:86%; }
   .handsets { display:flex; flex-direction:column; gap:2rem; }
   .handsets p { order:-1; text-wrap:balance; }
   .devices { flex-direction:column; align-items:center; gap:2.5rem; width:min(100%,410px); margin-bottom:0; }
@@ -396,6 +437,6 @@ footer { margin:0; border-color:var(--divider); }
   .devices .phone:not(:nth-child(2)) { margin-top:0; }
   .handsets::before { background-size:100% 100%; mask-image:linear-gradient(transparent,#000 7% 94%,transparent); }
   .brand-pages div { flex-direction:column; margin-top:2rem; }
-  .brand-pages a { width:92%; }
-  .brand-pages a + a { align-self:flex-end; margin:1.25rem 0 0; }
+  .brand-pages figure { width:100%; }
+  .brand-pages figure + figure { margin:1.75rem 0 0; }
 }
