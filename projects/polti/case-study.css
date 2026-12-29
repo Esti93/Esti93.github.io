@@ -376,7 +376,7 @@ footer { margin:0; border-color:var(--divider); }
 }
 .gallery-angle::before,.gallery-angle::after {
   content:""; position:absolute; inset:0;
-  background:url('../../assets/images/polti/design-product.webp') 72.95% 34.2% / 329.82% auto no-repeat;
+  background:url('../../assets/images/polti/design-product.webp?v=vn1590') 72.95% 34.2% / 329.82% auto no-repeat;
 }
 .gallery-angle::after {
   mask-image:radial-gradient(circle at 6.5% 50%,black 4.3%,transparent 4.7%),
