@@ -442,11 +442,13 @@ footer { margin:0; border-color:var(--divider); }
   .brand-pages figure:last-of-type { grid-area:3/1; }
 }
 @media(max-width:760px) {
-  .range { display:flex; flex-direction:column; gap:2rem; text-align:center; }
+  .range { display:flex; flex-direction:column; gap:2rem; text-align:left; }
+  .range > div { align-self:stretch; }
+  .experience .range p,.experience .handsets p { margin-inline:0; text-align:left; text-wrap:balance; }
   .range .display-shot { width:94%; margin-left:0; }
   .product-laptop { margin-top:2rem; width:86%; }
   .handsets { display:flex; flex-direction:column; gap:2rem; }
-  .handsets p { order:-1; text-wrap:balance; }
+  .handsets p { order:-1; }
   .devices { flex-direction:column; align-items:center; gap:2.5rem; width:min(100%,410px); margin-bottom:0; }
   .devices .phone { width:73%; border-width:5px; border-radius:27px; }
   .devices .phone:not(:nth-child(2)) { margin-top:0; }
