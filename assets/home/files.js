@@ -13,7 +13,9 @@ addEventListener('resize', () => {
 let queued = false;
 
 const cue = scene.querySelector('.folder-cue');
-const hero = scene.querySelector('.hero');
+const destination = scene.querySelector('.destination');
+let phoneDistance = 0;
+let lastPhoneProgress;
 
 // On phones the same biography and photograph share the stationary board.
 if (scene.classList.contains('spread-folder')) {
@@ -24,14 +26,9 @@ if (scene.classList.contains('spread-folder')) {
   narrow.addEventListener('change', placeBiography);
 }
 
-function phoneDistance() {
-  // Finish before the sticky hero releases, leaving the rest for reading.
-  return (scene.offsetHeight - hero.offsetHeight) * openingFraction;
-}
-
 function openFolder() {
   if (narrow.matches) {
-    window.scrollTo({ top: Math.ceil(phoneDistance()), behavior: 'smooth' });
+    window.scrollTo({ top: phoneDistance, behavior: 'smooth' });
     return;
   }
   const sceneTop = window.scrollY + scene.getBoundingClientRect().top;
@@ -40,15 +37,24 @@ function openFolder() {
 }
 coverButton.addEventListener('click', openFolder);
 
-function renderFolder() {
+function renderFolder(measure = false) {
   queued = false;
   const phone = narrow.matches;
   const animate = !motionPreference.matches && (phone || !shortScreen.matches);
   document.documentElement.classList.toggle('animated', animate);
   if (phone) {
-    const distance = phoneDistance();
-    paintFolder(animate && distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 1, true);
+    // The About anchor marks the end of the fold, independent of the reading pause.
+    if (measure || lastPhoneProgress === undefined) phoneDistance = destination.offsetTop;
+    const progress = animate && phoneDistance > 0 ? Math.min(1, Math.max(0, window.scrollY / phoneDistance)) : 1;
+    if (progress === lastPhoneProgress) return;
+    lastPhoneProgress = progress;
+    scene.classList.toggle('phone-open', progress === 1);
+    paintFolder(progress, true);
     return;
+  }
+  if (lastPhoneProgress !== undefined) {
+    lastPhoneProgress = undefined;
+    scene.classList.remove('phone-open');
   }
   const depth = -scene.getBoundingClientRect().top;
   const distance = scene.offsetHeight * openingFraction;
@@ -73,12 +79,12 @@ function paintFolder(progress, phoneFold) {
 function queueFolder() {
   if (queued) return;
   queued = true;
-  requestAnimationFrame(renderFolder);
+  requestAnimationFrame(() => renderFolder());
 }
 
 addEventListener('scroll', queueFolder, { passive: true });
-addEventListener('resize', () => renderFolder());
-motionPreference.addEventListener('change', () => renderFolder());
+addEventListener('resize', () => renderFolder(true));
+motionPreference.addEventListener('change', () => renderFolder(true));
 renderFolder();
 
 // Use the visible ink edges rather than the side bearings of the first and last letters.
@@ -123,7 +129,7 @@ function alignMobileWork() {
   const inkBottom = baseline + Math.max(...metrics.map(m => m.actualBoundingBoxDescent));
   const belowFolder = scene.querySelector('.hero').getBoundingClientRect().bottom
     - scene.querySelector('.back').getBoundingClientRect().bottom;
-  work.style.setProperty('--work-gap', (60 - belowFolder - (inkTop - bounds.top)) + 'px');
+  work.style.setProperty('--work-gap', (36 - belowFolder - (inkTop - bounds.top)) + 'px');
   const border = parseFloat(getComputedStyle(tab.parentElement).borderTopWidth);
   work.style.setProperty('--files-gap', (30 + tab.offsetHeight - border - (bounds.bottom - inkBottom)) + 'px');
 }

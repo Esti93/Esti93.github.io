@@ -703,14 +703,15 @@ header .signature { width: 42px; height: auto; }
     position: sticky;
     top: var(--nav-height);
     overflow: visible;
+    transform: translateZ(0);
   }
-  /* Stable travel even while the browser toolbar collapses. */
+  /* 45svh to open, then 15svh with the folder at rest. */
   .animated .opening.spread-folder::after {
     content: "";
     display: block;
-    height: 100svh;
+    height: 60svh;
   }
-  .animated .opening.spread-folder .destination { top: 50svh; }
+  .animated .opening.spread-folder .destination { top: 45svh; }
   .opening.spread-folder .folder {
     width: min(74vw, 354px);
     transform: none;
@@ -758,17 +759,23 @@ header .signature { width: 42px; height: auto; }
     left: clamp(30px, calc(var(--rail) + (50% - var(--rail)) * var(--gather) * (1 - var(--spread))), calc(100% - 30px));
   }
   @media (prefers-reduced-motion: no-preference) {
-    .opening.spread-folder .collage .badge:nth-last-child(n) { animation: phone-float calc(var(--tempo) * .6) var(--delay) ease-in-out infinite; }
+    .opening.spread-folder .collage .badge:nth-last-child(n) {
+      --float: calc(1 - var(--spread, 0));
+      animation: phone-float calc(var(--tempo) * .6) var(--delay) ease-in-out infinite;
+    }
+    .opening.spread-folder.phone-open .collage .badge:nth-last-child(n) {
+      animation-play-state: paused;
+    }
     @keyframes phone-float {
-      0%, 100% { translate: 0 -7px; rotate: -3deg; }
-      50% { translate: calc(var(--dx) * .45) 7px; rotate: 3deg; }
+      0%, 100% { translate: 0 calc(-7px * var(--float)); rotate: calc(-3deg * var(--float)); }
+      50% { translate: calc(var(--dx) * .45 * var(--float)) calc(7px * var(--float)); rotate: calc(3deg * var(--float)); }
     }
   }
   .opening.spread-folder .headline,
   .opening.spread-folder .collage { translate: 0 10px; }
   .opening.spread-folder .folder-cue { display: none; }
   .opening.spread-folder { overflow-x: clip; }
-  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 60px); position: relative; }
+  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 36px); position: relative; }
   #work > h2 { margin-block: 0; }
   #work .stack { padding-top: var(--files-gap, 40px); }
   .opening.spread-folder .cover-identity { display: inline-grid; }
