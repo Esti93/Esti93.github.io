@@ -148,7 +148,7 @@ function alignMobileWork() {
   work.style.setProperty('--hero-height', scene.querySelector('.hero').getBoundingClientRect().height + 'px');
   const belowFolder = scene.querySelector('.hero').getBoundingClientRect().bottom
     - scene.querySelector('.back').getBoundingClientRect().bottom;
-  work.style.setProperty('--work-gap', (48 - belowFolder - (inkTop - bounds.top)) + 'px');
+  work.style.setProperty('--work-gap', (68 - belowFolder - (inkTop - bounds.top)) + 'px');
   const border = parseFloat(getComputedStyle(tab.parentElement).borderTopWidth);
   work.style.setProperty('--files-gap', (30 + tab.offsetHeight - border - (bounds.bottom - inkBottom)) + 'px');
 }

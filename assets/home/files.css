@@ -773,18 +773,18 @@ header .signature { width: 42px; height: auto; }
     }
   }
   .opening.spread-folder .folder-cue { display: none; }
-  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 48px); position: relative; }
+  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 68px); position: relative; }
   /* Keep the real gallery beside the folder during the fold, then release both together. */
   .animated .opening.spread-folder + #work {
     display: flow-root;
-    margin-block-start: calc(var(--work-gap, 48px) - var(--travel));
+    margin-block-start: calc(var(--work-gap, 68px) - var(--travel));
     margin-block-end: 0;
     scroll-margin-top: calc(var(--nav-height) + 10px - var(--travel));
   }
   .animated .opening.spread-folder + #work .work-content {
     display: flow-root;
     position: sticky;
-    top: calc(var(--nav-height) + var(--hero-height) + var(--work-gap, 48px));
+    top: calc(var(--nav-height) + var(--hero-height) + var(--work-gap, 68px));
   }
   .animated .opening.spread-folder + #work::after {
     content: "";
