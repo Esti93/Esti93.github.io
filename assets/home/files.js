@@ -13,7 +13,7 @@ addEventListener('resize', () => {
 let queued = false;
 
 const cue = scene.querySelector('.folder-cue');
-let mobileOpen = false;
+const hero = scene.querySelector('.hero');
 
 // On phones the same biography and photograph share the stationary board.
 if (scene.classList.contains('spread-folder')) {
@@ -24,35 +24,14 @@ if (scene.classList.contains('spread-folder')) {
   narrow.addEventListener('change', placeBiography);
 }
 
-// On phones only the cover and icons animate. The browser owns all page movement.
-let phoneProgress = 0;
-let animationFrame = 0;
-function setPhoneOpen(open, instant = false) {
-  const target = Number(open);
-  if (!instant && mobileOpen === open && (animationFrame || phoneProgress === target)) return;
-  mobileOpen = open;
-  cancelAnimationFrame(animationFrame);
-  animationFrame = 0;
-  const from = phoneProgress;
-  const duration = 610 * Math.abs(target - from);
-  if (instant || motionPreference.matches || !duration) {
-    phoneProgress = target;
-    paintFolder(target, true);
-    return;
-  }
-  const start = performance.now();
-  function tick(now) {
-    const t = Math.min(1, Math.max(0, (now - start) / duration));
-    phoneProgress = from + (target - from) * t;
-    paintFolder(phoneProgress, true);
-    animationFrame = t < 1 ? requestAnimationFrame(tick) : 0;
-  }
-  animationFrame = requestAnimationFrame(tick);
+function phoneDistance() {
+  // Finish before the sticky hero releases, leaving the rest for reading.
+  return (scene.offsetHeight - hero.offsetHeight) * openingFraction;
 }
 
 function openFolder() {
   if (narrow.matches) {
-    setPhoneOpen(true);
+    window.scrollTo({ top: Math.ceil(phoneDistance()), behavior: 'smooth' });
     return;
   }
   const sceneTop = window.scrollY + scene.getBoundingClientRect().top;
@@ -61,23 +40,16 @@ function openFolder() {
 }
 coverButton.addEventListener('click', openFolder);
 
-let wasPhone;
-function renderFolder(fromScroll = false) {
+function renderFolder() {
   queued = false;
   const phone = narrow.matches;
-  const changed = wasPhone !== phone;
-  wasPhone = phone;
   const animate = !motionPreference.matches && (phone || !shortScreen.matches);
   document.documentElement.classList.toggle('animated', animate);
   if (phone) {
-    if (changed) setPhoneOpen(window.scrollY > 8, true);
-    else if (fromScroll && window.scrollY > 8) setPhoneOpen(true);
-    else if (fromScroll && window.scrollY <= 0) setPhoneOpen(false);
-    else if (!animate) setPhoneOpen(mobileOpen, true);
+    const distance = phoneDistance();
+    paintFolder(animate && distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 1, true);
     return;
   }
-  cancelAnimationFrame(animationFrame);
-  animationFrame = 0;
   const depth = -scene.getBoundingClientRect().top;
   const distance = scene.offsetHeight * openingFraction;
   paintFolder(animate ? Math.min(1, Math.max(0, depth / distance)) : 1, false);
@@ -92,14 +64,16 @@ function paintFolder(progress, phoneFold) {
   scene.style.setProperty('--spread', eased);
   scene.style.setProperty('--cue-opacity', 1 - progress);
   cue.hidden = progress >= 0.5;
+  const moveFocus = phoneFold && progress >= 0.5 && coverButton.matches(':focus-visible');
   coverButton.inert = progress >= 0.5;
-  bio.inert = progress < 0.85;
+  bio.inert = progress < (phoneFold ? 0.5 : 0.85);
+  if (moveFocus) bio.querySelector('a')?.focus({ preventScroll: true });
 }
 
 function queueFolder() {
   if (queued) return;
   queued = true;
-  requestAnimationFrame(() => renderFolder(true));
+  requestAnimationFrame(renderFolder);
 }
 
 addEventListener('scroll', queueFolder, { passive: true });

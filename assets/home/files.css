@@ -698,6 +698,19 @@ header .signature { width: 42px; height: auto; }
     height: auto;
     min-height: 0;
   }
+  #top { scroll-margin-top: var(--nav-height); }
+  .animated .opening.spread-folder .hero {
+    position: sticky;
+    top: var(--nav-height);
+    overflow: visible;
+  }
+  /* Stable travel even while the browser toolbar collapses. */
+  .animated .opening.spread-folder::after {
+    content: "";
+    display: block;
+    height: 100svh;
+  }
+  .animated .opening.spread-folder .destination { top: 50svh; }
   .opening.spread-folder .folder {
     width: min(74vw, 354px);
     transform: none;
