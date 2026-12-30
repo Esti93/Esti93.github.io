@@ -692,7 +692,7 @@ header .signature { width: 42px; height: auto; }
     position: relative;
     top: auto;
     min-height: 0;
-    padding-block: 26px 4px;
+    padding-block: 36px 4px;
   }
   .opening.spread-folder {
     height: auto;
@@ -703,8 +703,8 @@ header .signature { width: 42px; height: auto; }
   .animated .opening.spread-folder .hero {
     position: sticky;
     top: var(--nav-height);
-    overflow: visible;
-    transform: translateZ(0);
+    /* Clip the turning cover here, keeping the sticky parent free of clipping. */
+    overflow: clip visible;
   }
   /* 45svh to open, then 15svh with the folder at rest. */
   .animated .opening.spread-folder::after {
@@ -772,22 +772,19 @@ header .signature { width: 42px; height: auto; }
       50% { translate: calc(var(--dx) * .45 * var(--float)) calc(7px * var(--float)); rotate: calc(3deg * var(--float)); }
     }
   }
-  .opening.spread-folder .headline,
-  .opening.spread-folder .collage { translate: 0 10px; }
   .opening.spread-folder .folder-cue { display: none; }
-  .opening.spread-folder { overflow-x: clip; }
-  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 36px); position: relative; }
+  .opening.spread-folder + #work { margin-block-start: var(--work-gap, 48px); position: relative; }
   /* Keep the real gallery beside the folder during the fold, then release both together. */
   .animated .opening.spread-folder + #work {
     display: flow-root;
-    margin-block-start: calc(var(--work-gap, 36px) - var(--travel));
+    margin-block-start: calc(var(--work-gap, 48px) - var(--travel));
     margin-block-end: 0;
     scroll-margin-top: calc(var(--nav-height) + 10px - var(--travel));
   }
   .animated .opening.spread-folder + #work .work-content {
     display: flow-root;
     position: sticky;
-    top: calc(var(--nav-height) + var(--hero-height) + var(--work-gap, 36px));
+    top: calc(var(--nav-height) + var(--hero-height) + var(--work-gap, 48px));
   }
   .animated .opening.spread-folder + #work::after {
     content: "";
@@ -796,7 +793,7 @@ header .signature { width: 42px; height: auto; }
   }
   #work h2 { margin-block: 0; }
   @media (max-height: 635px) and (orientation: portrait) {
-    .opening.spread-folder .hero { padding-top: 8px; }
+    .opening.spread-folder .hero { padding-top: 18px; }
     .opening.spread-folder .collage { padding-top: 36px; }
     .opening.spread-folder .back .bio { gap: 8px; }
     .opening.spread-folder .back .bio p { font-size: 15px; line-height: 1.38; }
