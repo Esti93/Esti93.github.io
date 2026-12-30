@@ -699,6 +699,7 @@ header .signature { width: 42px; height: auto; }
     min-height: 0;
   }
   #top { scroll-margin-top: var(--nav-height); }
+  .animated #top { --travel: 60svh; }
   .animated .opening.spread-folder .hero {
     position: sticky;
     top: var(--nav-height);
@@ -709,7 +710,7 @@ header .signature { width: 42px; height: auto; }
   .animated .opening.spread-folder::after {
     content: "";
     display: block;
-    height: 60svh;
+    height: var(--travel);
   }
   .animated .opening.spread-folder .destination { top: 45svh; }
   .opening.spread-folder .folder {
@@ -776,7 +777,30 @@ header .signature { width: 42px; height: auto; }
   .opening.spread-folder .folder-cue { display: none; }
   .opening.spread-folder { overflow-x: clip; }
   .opening.spread-folder + #work { margin-block-start: var(--work-gap, 36px); position: relative; }
-  #work > h2 { margin-block: 0; }
+  /* Keep the real gallery beside the folder during the fold, then release both together. */
+  .animated .opening.spread-folder + #work {
+    display: flow-root;
+    margin-block-start: calc(var(--work-gap, 36px) - var(--travel));
+    margin-block-end: 0;
+    scroll-margin-top: calc(var(--nav-height) + 10px - var(--travel));
+  }
+  .animated .opening.spread-folder + #work .work-content {
+    display: flow-root;
+    position: sticky;
+    top: calc(var(--nav-height) + var(--hero-height) + var(--work-gap, 36px));
+  }
+  .animated .opening.spread-folder + #work::after {
+    content: "";
+    display: block;
+    height: var(--travel);
+  }
+  #work h2 { margin-block: 0; }
+  @media (max-height: 635px) and (orientation: portrait) {
+    .opening.spread-folder .hero { padding-top: 8px; }
+    .opening.spread-folder .collage { padding-top: 36px; }
+    .opening.spread-folder .back .bio { gap: 8px; }
+    .opening.spread-folder .back .bio p { font-size: 15px; line-height: 1.38; }
+  }
   #work .stack { padding-top: var(--files-gap, 40px); }
   .opening.spread-folder .cover-identity { display: inline-grid; }
   .opening.spread-folder .cover-identity .role { max-width: none; }

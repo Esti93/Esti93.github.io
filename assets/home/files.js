@@ -4,6 +4,8 @@ const narrow = matchMedia('(max-width: 660px)');
 const shortScreen = matchMedia('(max-height: 600px)');
 const coverButton = scene.querySelector('.outside');
 const openingFraction = 0.45;
+const compactPhone = matchMedia('(max-width: 660px) and (max-height: 635px) and (orientation: portrait)');
+compactPhone.addEventListener('change', alignMobileWork);
 let foldWidth = innerWidth;
 addEventListener('resize', () => {
   if (innerWidth === foldWidth) return;
@@ -21,9 +23,21 @@ let lastPhoneProgress;
 if (scene.classList.contains('spread-folder')) {
   const back = scene.querySelector('.back');
   const lining = scene.querySelector('.lining');
-  const placeBiography = () => (narrow.matches ? back : lining).append(bio);
-  placeBiography();
-  narrow.addEventListener('change', placeBiography);
+  const work = document.querySelector('#work');
+  const content = document.createElement('div');
+  content.className = 'work-content';
+  // Keep the Work link anchored to the section while its contents stay pinned.
+  const placeMobileContent = () => {
+    (narrow.matches ? back : lining).append(bio);
+    if (narrow.matches) {
+      content.append(...work.childNodes);
+      work.append(content);
+    } else if (content.parentNode) {
+      content.replaceWith(...content.childNodes);
+    }
+  };
+  placeMobileContent();
+  narrow.addEventListener('change', placeMobileContent);
 }
 
 function openFolder() {
@@ -127,6 +141,7 @@ function alignMobileWork() {
   const bounds = title.getBoundingClientRect();
   const inkTop = baseline - Math.max(...metrics.map(m => m.actualBoundingBoxAscent));
   const inkBottom = baseline + Math.max(...metrics.map(m => m.actualBoundingBoxDescent));
+  work.style.setProperty('--hero-height', scene.querySelector('.hero').getBoundingClientRect().height + 'px');
   const belowFolder = scene.querySelector('.hero').getBoundingClientRect().bottom
     - scene.querySelector('.back').getBoundingClientRect().bottom;
   work.style.setProperty('--work-gap', (36 - belowFolder - (inkTop - bounds.top)) + 'px');
