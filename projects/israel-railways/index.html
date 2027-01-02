@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Responsive landing page design for retail spaces at Tel Aviv Savidor Central Station.">
+  <title>Israel Railways | Esti Yamin</title>
+  <link rel="stylesheet" href="../../assets/css/portfolio.css?v=b69df01607c6">
+  <style>
+    @font-face { font-family: Rubik; font-weight: 300 900; src: url('../../assets/home/fonts/Rubik.ttf'); }
+    .portfolio-nav {
+      position: sticky; top: 0; z-index: 12;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; margin-inline: calc(50% - 50vw); padding-inline: clamp(20px, 6vw, 100px);
+      background: #f8f5f0f5; border-bottom: 1px solid #302c5520;
+      color: #252044; font: 14px/1.4 Rubik, Arial, sans-serif;
+    }
+    .portfolio-nav nav { gap: clamp(24px, 4vw, 72px); }
+    .portfolio-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .portfolio-nav a:hover, .portfolio-nav a:focus-visible { color: #ff754c; }
+    .portfolio-nav a:focus-visible { outline-color: #ad4724; }
+    .portfolio-nav .signature { width: 42px; height: auto; }
+    @media (max-width: 660px) { .portfolio-nav { font-size: 13px; } }
+  </style>
+  <link rel="stylesheet" href="case-study.css?v=rail-5">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="portfolio-nav">
+    <a href="../../index.html#top"><img class="signature" src="../../assets/home/signature.svg" alt="Esti Yamin"></a>
+    <nav aria-label="Main navigation">
+      <a href="../../index.html#work">Work</a>
+      <a href="../../index.html#contact">Contact</a>
+      <a href="../../assets/home/Esti-Yamin-CV.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="trail"><a class="return-link" href="../../index.html#work">Selected files</a><span>File 02</span></div>
+      <div class="hero-grid">
+        <div class="intro">
+          <p class="eyebrow">Responsive landing page</p>
+          <h1 id="title">Israel <br>Railways</h1>
+          <p>I&nbsp;designed this page for businesses bidding on retail space at Savidor Central Station.</p>
+        </div>
+        <img class="stage-rail" src="../../assets/images/israel-railways/devices-1500.webp"
+          srcset="../../assets/images/israel-railways/devices-1500.webp 1500w,
+                  ../../assets/images/israel-railways/devices-3000.webp 3000w"
+          sizes="(max-width: 760px) 93.6vw, 61vw"
+          width="1500" height="941" fetchpriority="high"
+          alt="Israel Railways landing page on a laptop and phone. The campaign film sits beside the form on desktop and below the headline on mobile.">
+      </div>
+    </section>
+    <section class="chapter overview">
+      <div>
+        <p class="eyebrow">Project overview</p>
+        <h2>Retail at Savidor Central.</h2>
+        <p>Israel Railways invited businesses to apply for retail spaces at one of Tel Aviv’s main stations. As part of the team at Zaitz, I&nbsp;designed the desktop and mobile layouts around the campaign film.</p>
+      </div>
+      <dl>
+        <dt>Client</dt><dd>Israel Railways</dd>
+        <dt>Studio</dt><dd>Zaitz</dd>
+        <dt>My role</dt><dd>Responsive UI Designer</dd>
+        <dt>Project</dt><dd>Landing page</dd>
+      </dl>
+    </section>
+    <section class="chapter story">
+      <p class="eyebrow">Responsive layout</p>
+      <h2>Where the film fits.</h2>
+      <p>On desktop, I&nbsp;gave the film half the screen and placed the offer alongside it. On mobile, I&nbsp;led with the headline, then brought the station into view before introducing the offer.</p>
+      <div class="pages">
+        <img loading="lazy" width="2560" height="3549" src="../../assets/images/israel-railways/desktop.webp" alt="Complete desktop layout from the opening film through station benefits to the retail space details">
+        <img loading="lazy" width="786" height="5200" src="../../assets/images/israel-railways/mobile.webp" alt="Full mobile layout with a single-column form, stacked benefits and a full-width view of the shops">
+      </div>
+    </section>
+    <section class="chapter forms">
+      <div>
+        <p class="eyebrow">The enquiry form</p>
+        <h2>Six fields, one column.</h2>
+        <p>To request the tender documents, business owners needed to share their contact and company details. I&nbsp;paired fields on desktop and gave each field its own row on mobile, with a full-width submit button.</p>
+      </div>
+      <figure class="crop desktop-form"><img loading="lazy" src="../../assets/images/israel-railways/desktop.webp" alt="Desktop form with the business category and submit button on the same row"></figure>
+      <figure class="crop mobile-form"><img loading="lazy" src="../../assets/images/israel-railways/mobile.webp" alt="Mobile form with six stacked fields and a pink submit button"></figure>
+    </section>
+    <section class="chapter space">
+      <div>
+        <p class="eyebrow">The retail spaces</p>
+        <h2>Room for the numbers.</h2>
+        <p>On mobile, I&nbsp;moved the view of the shops above the details. I&nbsp;kept the floor area and shop count side by side so visitors could take in both at a glance.</p>
+      </div>
+      <figure class="crop shops"><img loading="lazy" src="../../assets/images/israel-railways/mobile.webp" alt="Station shops above two figures for the tender, approximately 530 square metres and five shops"></figure>
+    </section>
+    <section class="chapter outcome">
+      <p class="eyebrow">Final outcome</p>
+      <h2>From layout to launch.</h2>
+      <p>The team launched the page for the Savidor Central tender. The screens shown here are my original layouts for the campaign.</p>
+      <a class="visit" href="https://rakevettrade.co.il/" target="_blank" rel="noopener">Visit live website</a>
+    </section>
+  </main>
+  <footer><a class="return-link" href="../../index.html#work">Selected files</a><a class="contact-link" href="../../index.html#contact">Get in touch</a></footer>
+</body>
+</html>

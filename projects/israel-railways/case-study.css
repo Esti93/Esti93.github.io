@@ -1,0 +1,84 @@
+.return-link, .visit, .contact-link { gap:.45em; }
+.return-link::before, .visit::after, .contact-link::after {
+  content:"";
+  flex:none;
+  width:1.15em;
+  height:1.15em;
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 12h18m-7-7 7 7-7 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.return-link::before { transform:rotate(180deg); }
+:root { --ink:#171837; --bg:#faf9f6; --line:#ceced8; --night:#030619; --gutter:max(6vw,calc((100vw - 1330px)/2)); --label:.8125rem; }
+body { max-width:none; padding:0; font-family:Rubik,Arial,sans-serif; }
+img { display:block; width:100%; height:auto; }
+.skip:focus { position:fixed; z-index:20; padding:1rem; background:white; }
+#main { scroll-margin-top:60px; }
+.hero { background:var(--night); color:white; padding-inline:var(--gutter); }
+.trail { display:flex; align-items:end; justify-content:space-between; padding-top:.75rem; border-bottom:1px solid #ffffff60; font:500 var(--label)/1.45 ui-monospace,Menlo,monospace; }
+.trail a { display:inline-flex; min-height:44px; align-items:center; text-decoration:none; }
+.trail span { background:#f7e7d6; color:#24262b; border-radius:8px 8px 0 0; padding:.45rem 1.25rem; }
+.trail a:hover { text-decoration:underline; }
+.hero-grid,.outcome { color:white; background:var(--night) url("../../assets/images/israel-railways/trails.webp") center/100% 100% no-repeat; }
+.hero-grid { margin-inline:calc(-1 * var(--gutter)); position:relative; isolation:isolate; aspect-ratio:1.95; overflow:hidden; }
+.intro { position:absolute; top:50%; transform:translateY(-50%); left:6%; width:27%; }
+.eyebrow { text-wrap:balance; font:600 var(--label)/1.45 ui-monospace,Menlo,monospace; letter-spacing:.11em; margin-bottom:1.1rem; }
+h1 { font-size:6.2vw; line-height:.96; letter-spacing:-.045em; margin-left:-.05em; }
+.intro p:last-child { font-size:clamp(1.125rem,1.667vw,1.5rem); line-height:1.4; margin-top:1.8vw; text-wrap:balance; }
+.stage-rail {
+  position:absolute; top:50%; right:2.5%; width:61%;
+  transform:translateY(-50%);
+  filter:drop-shadow(0 1.1vw .85vw #0009);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero-grid::before { content:""; position:absolute; inset:0; z-index:-1; background:inherit; mix-blend-mode:screen;
+    mask-image:linear-gradient(110deg,transparent 38%,black 50%,transparent 62%);
+    mask-size:340% 100%; animation:light 8.3s ease-in-out 3 both; }
+  @keyframes light { from { mask-position:100% 0; } 27.71%,100% { mask-position:0 0; } }
+}
+.chapter,footer { padding-inline:max(7vw,(100vw - 1360px)/2); }
+.chapter { padding-block:clamp(4rem,8vw,9rem); }
+.chapter h2 { font-size:clamp(2.375rem,4.45vw,4rem); letter-spacing:-.04em; line-height:1; text-wrap:balance; }
+.chapter h2+p { margin-top:1.6rem; font-size:clamp(1rem,1.4vw,1.25rem); max-width:48ch; text-wrap:pretty; }
+.overview,.forms,.space { display:grid; grid-template-columns:1.15fr 1fr; gap:4vw 8vw; align-items:center; }
+dl { display:grid; grid-template-columns:auto 1fr; font-size:1rem; }
+dt,dd { border-bottom:1px solid var(--line); padding:1em 0; }
+dt { padding-right:2rem; color:#565775; }
+.story,.outcome { text-align:center; }
+.story { background:#e7e8f2; }
+.story p,.outcome p { margin-inline:auto; }
+.story h2+p { max-width:63ch; }
+.pages { display:grid; grid-template-columns:1fr .2096fr; gap:4%; margin-top:5vw; align-items:start; }
+.pages img,.crop { box-shadow:0 1vw 3vw #11133220; }
+.crop { overflow:hidden; border-radius:1rem; }
+.mobile-form { grid-area:1/2/3; width:88%; justify-self:center; aspect-ratio:236/372; }
+.mobile-form img { transform:translateY(-27.1%); }
+.desktop-form { aspect-ratio:384/176; }
+.desktop-form img { width:200%; transform:translate(-50%,-19.25%); }
+.space { background:#e7e8f2; grid-template-columns:1fr 1.15fr; }
+.shops { grid-area:1/1; aspect-ratio:236/416; width:min(100%,425px); justify-self:center; }
+.shops img { transform:translateY(-73.33%); }
+.outcome { background-size:cover; background-image:linear-gradient(#03061955,#03061999),url("../../assets/images/israel-railways/trails.webp"); }
+.visit { margin-top:2rem; display:inline-flex; align-items:center; background:#c62355; border-radius:3rem; padding:.95rem 1.6rem; font-weight:550; text-decoration:none; }
+.visit:hover { background:#a31541; }
+footer { margin:0; }
+footer a:focus-visible { outline-color:#c62355; }
+@media (max-width:1000px) {
+
+  .hero-grid { aspect-ratio:1.75; }
+}
+@media (max-width:760px) {
+  :root { --gutter:5vw; }
+  .hero-grid { aspect-ratio:auto; padding-inline:var(--gutter); background-size:121% auto; background-position:78% calc(100% + 6vw); }
+  .intro { position:static; transform:none; width:auto; margin:2rem 0 1rem; }
+  h1 { font-size:clamp(1.96rem,11.8vw,4.6rem); line-height:1.03; letter-spacing:-.035em; }
+  h1 br { display:none; }
+  .intro p:last-child { font-size:1.25rem; line-height:1.3; max-width:32ch; margin-top:1rem; }
+  .stage-rail { position:static; transform:none; width:104%; margin:1.6rem -2% 1.8rem; }
+  .overview,.forms,.space,.pages { grid-template-columns:100%; gap:2.2rem; }
+  .mobile-form,.shops { grid-area:auto; width:min(100%,390px); }
+  .pages { margin-top:2.5rem; }
+  .pages img:last-child { width:min(90%,365px); justify-self:center; }
+  .chapter,footer { padding-inline:6vw; }
+  dt { padding-right:1rem; }
+
+}
